@@ -752,10 +752,10 @@ ul{list-style:none}
         <b class="prate"><span id="p-ml">이익률</span> <span id="p-rate">0</span>%</b>
         <div class="donut" id="p-donut"><div class="dhole"><small>이익</small><b id="p-dr">0%</b></div></div>
         <ul class="plegend" id="p-legend"></ul>
-        <div class="ptotal"><div><span id="p-tl">월 총비용</span><b id="p-total">0만 원</b></div><div><span id="p-invl">신규 투자비</span><b id="p-inv">3,200만 원</b></div></div>
+        <div class="ptotal"><div><span id="p-tl">월 총비용</span><b id="p-total">0만 원</b></div><div><span id="p-invl">신규 투자비</span><b id="p-inv">3,500만 원</b></div></div>
       </div>
     </div>
-    <p class="pnote">기본값은 기획서(혜자국밥) 기준입니다. 계산 결과는 참고값이며 수익을 보장하지 않습니다. 세금·보증금·초도 재고·운전자금은 포함하지 않았으며, 투자비는 VAT 별도입니다.</p>
+    <p class="pnote">기본값은 기획서(혜자국밥) 기준입니다. 계산 결과는 참고값이며 수익을 보장하지 않습니다. 세금·보증금·초도 재고·운전자금은 포함하지 않았습니다. 샵인샵 추가 투자비는 VAT 별도입니다.</p>
   </div>
 </section>
 
@@ -834,25 +834,27 @@ ul{list-style:none}
   <div class="wrap t-center">
     <svg class="arc rv" viewBox="0 0 400 90" aria-hidden="true"><path id="arcp" d="M20 86 Q200 -8 380 86" fill="none" /><text text-anchor="middle"><textPath href="#arcp" startOffset="50%">Starting Your Ordinary Day</textPath></text></svg>
     <h2 class="title rv d1">보통의가치 창업 비용</h2>
-    <p class="sub rv d2">신규 개설과 샵인샵(업종변경)의 항목별 참고 예산입니다. (혜자국밥 기준 · VAT 별도)</p>
+    <p class="sub rv d2">신규 개설과 샵인샵(업종변경)의 항목별 참고 예산입니다. (혜자국밥 기준 · 신규 개설은 보증금 제외 · 샵인샵은 VAT 별도)</p>
     <table class="ctable" id="ctable">
       <thead><tr><th>구분</th><th>신규 개설</th><th>샵인샵 / 업종변경</th></tr></thead>
       <tbody>
         <tr><th>가맹비</th><td><b>면제</b></td><td><b>면제</b></td></tr>
         <tr><th>교육비</th><td>100만원</td><td>100만원</td></tr>
-        <tr><th>인테리어</th><td>2,000만원</td><td>추가 공사비 별도</td></tr>
-        <tr><th>시트지 · 간판</th><td>인테리어에 포함</td><td>100만원</td></tr>
-        <tr><th>주방 기물</th><td>600만원</td><td>기존 기물 활용</td></tr>
-        <tr><th>냉동설비</th><td>500만원</td><td>100만원</td></tr>
+        <tr><th>인테리어</th><td>1,000만원</td><td>추가 공사비 별도</td></tr>
+        <tr><th>가스 · 냉난방 설비</th><td>400만원</td><td>기존 설비 활용</td></tr>
+        <tr><th>시트지 · 간판</th><td>200만원</td><td>100만원</td></tr>
+        <tr><th>주방 기물</th><td>850만원</td><td>기존 기물 활용</td></tr>
+        <tr><th>냉동설비</th><td>600만원</td><td>100만원</td></tr>
+        <tr><th>주방 가전 · 소도구</th><td>350만원</td><td>기존 기물 활용</td></tr>
         <tr><th>로열티 (정액)</th><td>월 20만원*</td><td>월 20만원*</td></tr>
         <tr><th>해지위약금</th><td><b>없음</b></td><td><b>없음</b></td></tr>
       </tbody>
     </table>
     <div class="ctotal rv">
-      <div><span>신규 개설 합계</span><b><span class="cnt" data-to="3200" data-comma="1">3,200</span>만원</b></div>
+      <div><span>신규 개설 합계</span><b><span class="cnt" data-to="3500" data-comma="1">3,500</span>만원</b></div>
       <div><span>샵인샵 / 업종변경 합계</span><b><span class="cnt" data-to="300">300</span>만원</b></div>
     </div>
-    <p class="fine">* 월 매출 3천만원 이상일 때 로열티 정액 월 20만원을 지급합니다.<br />※ 매장 규모와 입지에 따라 달라질 수 있으며, 정확한 비용은 상담 시 안내해 드립니다.</p>
+    <p class="fine">* 월 매출 3천만원 이상일 때 로열티 정액 월 20만원을 지급합니다.<br />※ 매장 규모와 입지에 따라 달라질 수 있으며, 정확한 비용은 상담 시 안내해 드립니다.<br />※ 신규 개설 합계에 보증금 · 중개수수료 · 전기 증설 불입금 · 초도 물품은 포함하지 않았습니다.</p>
   </div>
 </section>
 
@@ -1023,7 +1025,7 @@ const PROFIT_MODES = {
   solo: { S: { l: '월매출 (전체)', min: 1000, max: 10000, step: 100, v: 4000, minL: '1,000만 원', maxL: '1억 원' },
     subs: [{ k: 'food', l: '식재료·포장', min: 15, max: 45, v: 30 }, { k: 'labor', l: '직원 인건비', min: 0, max: 25, v: 0, tier: 1 }, { k: 'deliv', l: '배달수수료', min: 0, max: 50, v: 40 }, { k: 'etc', l: '기타', min: 0, max: 10, step: .5, v: 1.5 }],
     fix: { k: 'fixed', l: '고정비 (월)', min: 0, max: 500, step: 10, v: 110 },
-    pl: '월 예상 이익 · 점주 노동비 반영 전', ml: '이익률', tl: '월 총비용', invL: '신규 투자비', inv: '3,200만 원' },
+    pl: '월 예상 이익 · 점주 노동비 반영 전', ml: '이익률', tl: '월 총비용', invL: '신규 투자비', inv: '3,500만 원' },
   shop: { S: { l: '추가 월매출 (샵인샵 브랜드)', min: 500, max: 5000, step: 100, v: 2000, minL: '500만 원', maxL: '5,000만 원' },
     subs: [{ k: 'food', l: '식재료·포장', min: 15, max: 45, v: 30 }, { k: 'labor', l: '추가 인건비', min: 0, max: 20, v: 3 }, { k: 'deliv', l: '배달수수료', min: 0, max: 50, v: 40 }],
     fix: { k: 'fixed', l: '추가 임대료·잡비 (월)', min: 0, max: 300, step: 10, v: 0 },
