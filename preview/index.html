@@ -89,20 +89,24 @@ ul{list-style:none}
 
 /* ================= 히어로 ================= */
 .hero{position:relative;min-height:max(100svh,820px);background:#0b080e;color:#fff;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:calc(var(--hd) + clamp(60px,14vh,132px)) 0 0}
-.hero .bg{position:absolute;inset:0;background:url(../images/hero-table.jpg) center 44%/cover no-repeat;animation:heroZoom 16s ease-out both}
-@keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
-.hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,8,14,.82) 0%,rgba(11,8,14,.62) 45%,rgba(11,8,14,.15) 78%,rgba(11,8,14,.55) 100%),radial-gradient(70% 50% at 50% 30%,rgba(86,0,122,.42),transparent 70%)}
+.hero .bg{position:absolute;inset:0;background:#0f0a14 url(../images/hero-table-v2.jpg) center bottom/cover no-repeat;transform-origin:center bottom;animation:heroZoom 16s ease-out both}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,8,14,.45) 0%,rgba(11,8,14,.2) 48%,rgba(11,8,14,0) 70%,rgba(11,8,14,.3) 100%),radial-gradient(70% 50% at 50% 30%,rgba(86,0,122,.5),transparent 70%)}
 .hero .c{position:relative;z-index:2;text-align:center;width:min(1300px,100% - 40px)}
-.hero .sub{display:inline-block;font-family:var(--ff-h);font-weight:500;font-size:clamp(19px,3.1vw,44px);letter-spacing:-.04em;line-height:1.3;padding:.3em .55em;border-radius:10px;background:rgba(17,17,17,.72);backdrop-filter:blur(4px)}
-.hero h1{margin-top:clamp(16px,2.6vh,26px);font-family:var(--ff-h);font-weight:800;font-size:clamp(40px,6.9vw,100px);letter-spacing:-.05em;line-height:1.14}
-.hero h1 .hl{display:inline-block;background:var(--p-hi);padding:0 .14em .02em;margin-left:.08em;box-shadow:0 10px 40px rgba(122,31,176,.55)}
-.hero h1 .w{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(18px);transition:opacity 1s,filter 1s,transform 1s}
-.hero.go h1 .w{opacity:1;filter:none;transform:none}
-.hero.go h1 .w:nth-child(2){transition-delay:.18s}
-.hero .sub{opacity:0;transform:translateY(-12px);transition:opacity .8s,transform .8s}
+.hero h1{font-family:var(--ff-h);font-weight:800;font-size:clamp(46px,7.4vw,124px);letter-spacing:-.05em;line-height:1.14}
+.hero h1 .hl{display:inline-block;position:relative;padding:0 .14em .02em;background:linear-gradient(#7a1fb0,#7a1fb0) left/0% 100% no-repeat}
+.hero.go h1 .hl{animation:swipe .6s cubic-bezier(.6,0,.3,1) .3s forwards}
+.hero h1 .hl::after{content:'';position:absolute;inset:0;box-shadow:0 10px 40px rgba(122,31,176,.55);opacity:0;pointer-events:none}
+.hero.go h1 .hl::after{animation:glowin .3s ease .9s forwards}
+.hero h1 .t{position:relative;z-index:1;color:#fff;text-shadow:0 0 2px rgba(255,255,255,.8),0 0 6px rgba(255,225,255,.55),0 0 12px rgba(214,140,255,.35)}
+@keyframes swipe{to{background-size:100% 100%}}
+@keyframes glowin{to{opacity:1}}
+.hero .sub{margin-top:clamp(16px,2.6vh,26px);font-family:var(--ff-h);font-weight:500;font-size:clamp(19px,3.1vw,44px);letter-spacing:-.04em;line-height:1.3;opacity:0;transform:translateY(12px);transition:opacity .8s .5s,transform .8s .5s}
+.hero .sub b{font-weight:800}
 .hero.go .sub{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.hero h1 .hl,.hero.go h1 .hl{animation:none;background-size:100% 100%}.hero h1 .hl::after,.hero.go h1 .hl::after{animation:none;opacity:1}}
 .orbs{margin:clamp(34px,6vh,64px) auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,3vw,44px);width:min(1240px,100%)}
-.orb{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.3);background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.2),rgba(255,255,255,.04) 60%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 40px rgba(255,255,255,.06),0 20px 50px rgba(0,0,0,.35);font-family:var(--ff-h);letter-spacing:-.04em;line-height:1.25;opacity:0;transform:translateY(40px) scale(.9);transition:opacity .9s,transform .9s cubic-bezier(.2,1.2,.4,1)}
+.orb{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.3);background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.16),rgba(22,14,28,.42) 62%);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);text-shadow:0 2px 10px rgba(0,0,0,.45);box-shadow:inset 0 0 40px rgba(255,255,255,.06),0 20px 50px rgba(0,0,0,.35);font-family:var(--ff-h);letter-spacing:-.04em;line-height:1.25;opacity:0;transform:translateY(40px) scale(.9);transition:opacity .9s,transform .9s cubic-bezier(.2,1.2,.4,1)}
 .hero.go .orb{opacity:1;transform:none}
 .hero.go .orb:nth-child(1){transition-delay:.45s}.hero.go .orb:nth-child(2){transition-delay:.58s}.hero.go .orb:nth-child(3){transition-delay:.71s}.hero.go .orb:nth-child(4){transition-delay:.84s}
 .orb span{font-weight:500;font-size:clamp(14px,2.2vw,31px)}
@@ -143,6 +147,10 @@ ul{list-style:none}
 .stamp{display:inline-block;margin-top:clamp(14px,1.6vw,22px);font-family:var(--ff-h);font-weight:900;font-size:clamp(22px,2.6vw,38px);letter-spacing:.12em;text-indent:.12em;color:#e3342f;background:#f6f1ea;padding:.12em .55em;border:3px solid #7a4bb0;outline:2px solid #7a4bb0;outline-offset:3px;transform:rotate(-5deg);box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .bene .stamp{margin-block:auto}
 .stamp.s2{transform:rotate(4deg);letter-spacing:-.02em;text-indent:0}
+.bene li .stamp{opacity:0}
+.bene li.in .stamp{animation:slam .75s cubic-bezier(.2,.9,.3,1.2) var(--sd,.4s) both}
+@keyframes slam{0%{transform:rotate(-5deg) scale(3);opacity:0}50%{transform:rotate(-5deg) scale(.9);opacity:1}66%{transform:rotate(-5deg) scale(1.05) translateX(-2px)}82%{transform:rotate(-5deg) scale(1) translateX(2px)}100%{transform:rotate(-5deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.bene li .stamp{opacity:1;animation:none!important}}
 .bene .fine{margin-top:auto;padding-top:14px;font-size:clamp(12px,1.05vw,14px);opacity:.75}
 
 /* 흐르는 글자 */
@@ -164,10 +172,10 @@ ul{list-style:none}
 .pain h3{position:relative;font-family:var(--ff-h);font-weight:800;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.05em;line-height:1.3}
 .pain h3 em{font-style:normal;color:var(--p)}
 .pain p{position:relative;margin-top:14px;font-size:clamp(15px,1.35vw,18px);color:#444}
-.pain .bar{position:relative;margin-top:26px;height:12px;border-radius:99px;background:#eee;overflow:hidden}
-.pain .bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:99px;background:linear-gradient(90deg,#b98ad9,var(--p));transition:width 1.4s cubic-bezier(.2,.7,.2,1) .3s}
-.pain li.in .bar i{width:var(--w)}
-.pain small{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:#777;font-weight:600}
+.pain .fix{position:relative;margin-top:24px;padding-top:20px;border-top:2px dashed #d8cfe2;display:flex;align-items:center;gap:.5em;font-family:var(--ff-h);font-weight:800;font-size:clamp(17px,1.7vw,23px);letter-spacing:-.04em;color:#111}
+.pain .fix i{flex:none;width:1.4em;height:1.4em;border-radius:50%;background:var(--p) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/66% no-repeat}
+.pain .fix span{background:linear-gradient(transparent 55%,#e6d2fa 55%);padding:0 .12em}
+.why .top .title{font-size:clamp(28px,5.4vw,78px)}
 .why .say{margin-top:clamp(40px,5vw,70px);text-align:center;font-family:var(--ff-h);font-weight:500;font-size:clamp(18px,2.3vw,32px);letter-spacing:-.04em;line-height:1.4}
 .why .say b{display:block;font-weight:800;font-size:clamp(24px,3.4vw,50px);letter-spacing:-.05em;margin-top:6px}
 .why .say b em{font-style:normal;color:var(--p)}
@@ -184,69 +192,71 @@ ul{list-style:none}
 .onebox{position:relative;margin:clamp(70px,7vw,100px) auto 0;border:2px solid #fff;border-radius:26px;padding:clamp(56px,6vw,84px) clamp(16px,3vw,44px) clamp(36px,4vw,56px);background:rgba(255,255,255,.05);box-shadow:0 20px 60px rgba(20,0,30,.35)}
 .onebox .lab{position:absolute;top:0;left:50%;translate:-50% -50%;background:#111;border:2px solid #fff;border-radius:22px;padding:14px 30px;display:flex;align-items:center;gap:14px;font-family:var(--ff-h);font-weight:800;font-size:clamp(20px,2.8vw,40px);letter-spacing:-.04em;white-space:nowrap}
 .onebox .lab img{height:clamp(22px,2.9vw,40px);width:auto}
-.plus3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:clamp(6px,1.6vw,22px);max-width:1180px;margin-inline:auto}
-.plus3 .b{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(0,0,0,.35)}
-.plus3 .b img{width:74%;height:auto}
-.plus3 .b.y img{width:62%}
+.plus3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:clamp(6px,1.4vw,20px);max-width:1180px;margin-inline:auto}
+.plus3 .b{aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.plus3 .b img{width:100%;height:100%;object-fit:cover}
+.plus3 .b.z img{transform:scale(1.06)}
 .plus3 .b small{display:none}
 .plus3 .x{font-family:var(--ff-h);font-weight:300;font-size:clamp(26px,4vw,56px);line-height:1}
 .plus3 .b.soon{background:none;border:2px dashed rgba(255,255,255,.6);box-shadow:none;font-family:var(--ff-h);font-weight:700;font-size:clamp(13px,1.7vw,24px);letter-spacing:-.04em;line-height:1.3;padding:0}
 .plus3 .b.soon span{display:block;font-weight:500;font-size:.62em;opacity:.8;letter-spacing:.1em}
 .rxbar{margin:clamp(40px,5vw,64px) auto 0;display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,28px);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:clamp(16px,2vw,26px) clamp(20px,4vw,60px);width:fit-content;max-width:100%;background:rgba(255,255,255,.07);font-family:var(--ff-h);font-weight:800;font-size:clamp(20px,3.4vw,48px);letter-spacing:-.05em}
-.rxbar .slot{background:linear-gradient(180deg,#000,#2a2a2a);border-radius:12px;padding:.12em .5em;min-width:7.2em;display:inline-flex;justify-content:center;gap:.25em;overflow:hidden}
+.rxbar .slot{background:linear-gradient(180deg,#000,#2a2a2a);border-radius:12px;padding:.12em .5em;min-width:8.2em;white-space:nowrap;display:inline-flex;justify-content:center;gap:.25em;overflow:hidden}
 .rxbar .slot em{font-style:normal;display:inline-block;transition:transform .33s,opacity .33s}
+#slot em:nth-child(1){width:3.2em;text-align:right}
+#slot em:nth-child(3){width:3.2em;text-align:left}
 .rxbar .slot em.out{transform:translateY(-110%);opacity:0}
 .rxbar .slot em.pre{transform:translateY(110%);opacity:0;transition:none}
 .rxchips{margin-top:clamp(24px,3vw,36px);display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.rxchips li{font-family:var(--ff-h);font-weight:600;font-size:clamp(14px,1.5vw,19px);padding:8px 20px;border-radius:999px;background:#fff;color:var(--p)}
+.rxchips li{font-family:var(--ff-h);font-weight:600;font-size:clamp(14px,1.5vw,19px);padding:8px 0;width:10.4em;text-align:center;white-space:nowrap;border-radius:999px;background:#fff;color:var(--p)}
 .combo .desc{margin-top:22px;font-size:clamp(15px,1.5vw,20px);opacity:.9}
 
 /* ================= 비수기 없는 ================= */
 .every .top{padding:clamp(56px,6.5vw,96px) 0 clamp(50px,6vw,90px);text-align:center}
 .every .top h2{margin-top:8px;text-shadow:0 6px 0 rgba(44,0,64,.6)}
 .every .body{position:relative;padding:clamp(30px,4vw,60px) 0 clamp(70px,8vw,120px);overflow:hidden}
-.season{display:grid;grid-template-columns:1fr minmax(280px,560px) 1fr;align-items:center;gap:clamp(10px,2vw,30px)}
-.season .side{text-align:center}
-.season .side img{width:min(260px,80%);aspect-ratio:1;object-fit:cover;border-radius:50%;margin:0 auto;box-shadow:0 20px 40px rgba(0,0,0,.2)}
-.season .side .ic{font-size:clamp(30px,3.4vw,46px);line-height:1;margin-top:18px}
-.season .side b{display:block;font-family:var(--ff-h);font-weight:900;font-size:clamp(34px,5.4vw,84px);letter-spacing:-.06em;line-height:1.1}
-.season .side.l b{color:#3b4bb8}
-.season .side.r b{color:#f0b400;-webkit-text-stroke:2px #111;paint-order:stroke fill}
-.ring{position:relative;aspect-ratio:1;border-radius:50%;background:conic-gradient(from -60deg,#E05E25 0 120deg,#2f6fb5 0 240deg,#b3262e 0 360deg);box-shadow:0 30px 60px rgba(0,0,0,.18);animation:spinIn 1.4s cubic-bezier(.2,.8,.2,1) both paused}
-.ring.in{animation-play-state:running}
-@keyframes spinIn{from{transform:rotate(-140deg) scale(.6);opacity:0}}
-.ring::after{content:'';position:absolute;inset:27%;border-radius:50%;background:#fff url(../images/logo.png) center/62% auto no-repeat;box-shadow:0 0 0 10px rgba(255,255,255,.35)}
-.ring img{position:absolute;width:26%;translate:-50% -50%}
-.ring .a{left:50%;top:13.5%}
-.ring .b{left:81.5%;top:68%;filter:brightness(0) invert(1)}
-.ring .c{left:18.5%;top:68%;width:20%}
+.clkwrap{text-align:center}
+.stage{position:relative;width:min(100%,640px);margin:0 auto;padding-top:clamp(40px,5vw,64px)}
+.sky{position:absolute;left:0;top:0;width:var(--sk,56px);height:var(--sk,56px);transition:left .8s ease-in-out,top .8s ease-in-out;pointer-events:none}
+.sky svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s}
+.sky .moon{opacity:0}.sky.night .sun{opacity:0}.sky.night .moon{opacity:1}
+.clk{width:min(100%,560px);height:auto;display:block;margin:0 auto;overflow:visible;font-family:var(--ff-h)}
+.clk .seg{transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s;transform-origin:160px 160px;transform-box:view-box;opacity:.5}
+.clk .seg.on{opacity:1;transform:scale(1.06)}
+.clk .sl{fill:#fff;font-size:13px;font-weight:700;letter-spacing:-.2px;pointer-events:none}
+.clk .tl{fill:#999;font-size:13px;font-weight:800;transition:fill .3s}
+.clk .tl.on{fill:#56007a}
+.clk .hand{transform-origin:160px 160px;transform-box:view-box;transition:transform .45s cubic-bezier(.3,1.8,.45,1)}
+.clkcap{margin-top:clamp(6px,1vw,14px);font-family:var(--ff-h);font-weight:700;font-size:clamp(22px,3vw,40px);letter-spacing:-.05em}
+.clkcap b{color:var(--p);font-weight:800}
 .every .line{margin-top:clamp(40px,5vw,70px);text-align:center;font-family:var(--ff-h);font-weight:500;font-size:clamp(18px,2.6vw,38px);letter-spacing:-.05em;line-height:1.5}
 .every .line b{font-weight:800}
-.every .line .o{color:#E05E25}.every .line .bl{color:#2f6fb5}.every .line .r{color:#b3262e}
 .every .line u{text-decoration:none;background:linear-gradient(transparent 62%,#ead7fb 62%)}
 
 /* ================= 브랜드 라인업 ================= */
-.brand{position:relative;background:#131015;color:#fff;padding:clamp(64px,7vw,104px) 0 clamp(64px,7vw,100px);overflow:hidden}
-.brand::before{content:'';position:absolute;inset:0;background:url(../images/hero-table.jpg) center 30%/cover;opacity:.28;filter:blur(6px);transform:scale(1.1)}
+.brand{position:relative;background:#131015;color:#fff;padding:clamp(64px,7vw,104px) 0 clamp(44px,5vw,72px);overflow:hidden}
+.brand::before{content:'';position:absolute;inset:0;background:url(../images/hero-table-v2.jpg) center bottom/cover;opacity:.22;filter:blur(8px);transform:scale(1.1)}
 .brand>*{position:relative}
-.btabs{margin-top:clamp(34px,4vw,56px);display:grid;grid-template-columns:repeat(3,1fr);background:#fff;color:#111;border-radius:6px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4)}
-.btabs button{text-align:left;display:flex;align-items:center;gap:clamp(10px,1.4vw,20px);padding:clamp(12px,1.5vw,20px) clamp(12px,1.8vw,28px);border-right:1px solid #e5e5e5;position:relative;transition:background .25s,color .25s}
+.btabs{margin-top:clamp(34px,4vw,56px);display:grid;grid-template-columns:repeat(5,1fr);background:#fff;color:#111;border-radius:6px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.btabs button{text-align:left;display:flex;align-items:center;gap:clamp(8px,1vw,14px);padding:clamp(12px,1.4vw,18px) clamp(10px,1.2vw,18px);min-width:0;border-right:1px solid #e5e5e5;position:relative;transition:background .25s,color .25s}
 .btabs button:last-child{border-right:0}
-.btabs img{width:clamp(48px,6vw,86px);aspect-ratio:1;object-fit:cover;border-radius:50%;flex:none}
-.btabs b{display:block;font-family:var(--ff-h);font-weight:800;font-size:clamp(17px,2.1vw,30px);letter-spacing:-.05em;line-height:1.2}
-.btabs span{display:block;font-size:clamp(12px,1.15vw,15px);color:#555;margin-top:4px;line-height:1.4}
+.btabs img{width:clamp(44px,4.6vw,62px);aspect-ratio:1;object-fit:cover;border-radius:50%;flex:none}
+.btabs img.wh{box-shadow:0 0 5px rgba(0,0,0,.2)}
+.btabs b{display:block;font-family:var(--ff-h);font-weight:800;font-size:clamp(16px,1.65vw,23px);letter-spacing:-.05em;line-height:1.2;white-space:nowrap}
+.btabs span{display:block;font-size:clamp(11.5px,.98vw,13.5px);color:#555;margin-top:4px;line-height:1.35}
 .btabs button.on{background:var(--p);color:#fff}
 .btabs button.on span{color:rgba(255,255,255,.85)}
 .bpanel{margin-top:clamp(36px,4.4vw,64px);text-align:center;transition:opacity .25s,transform .25s}
 .bpanel.swap{opacity:0;transform:translateY(14px)}
 .bpanel .logo{height:clamp(40px,5vw,66px);width:auto;margin:0 auto}
-.bpanel .logo.tall{height:clamp(84px,10vw,128px)}
-.bpanel q{display:block;margin-top:clamp(16px,2vw,26px);font-family:var(--ff-h);font-weight:700;font-size:clamp(21px,3vw,44px);letter-spacing:-.05em;line-height:1.3;quotes:'“ ' ' ”'}
+.bpanel .logo.tall{height:clamp(56px,7vw,92px)}
+.bpanel .bq{margin-top:clamp(16px,2vw,26px);min-height:1.3em;font-family:var(--ff-h);font-weight:700;font-size:clamp(21px,3vw,44px);letter-spacing:-.05em;line-height:1.3}
+.bpanel .bq i{display:inline-block;width:.08em;height:1em;margin-left:.08em;background:#fff;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 .bstr{margin-top:clamp(28px,3.4vw,46px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,22px);text-align:left}
 .bstr div{border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:clamp(18px,2vw,28px);background:rgba(20,16,24,.6);backdrop-filter:blur(6px)}
-.bstr i{font-style:normal;font-family:var(--ff-h);font-weight:800;font-size:15px;color:#d5a6ff;letter-spacing:.04em}
-.bstr h4{font-family:var(--ff-h);font-weight:700;font-size:clamp(17px,1.7vw,23px);letter-spacing:-.04em;margin-top:4px}
-.bstr p{margin-top:8px;font-size:clamp(13.5px,1.15vw,15.5px);color:rgba(255,255,255,.78)}
+.bstr i{font-style:normal;font-family:var(--ff-h);font-weight:800;font-size:clamp(20px,2vw,28px);color:#d5a6ff;letter-spacing:.02em;line-height:1.2}
+.bstr p{margin-top:10px;font-family:var(--ff-h);font-weight:700;font-size:clamp(16px,1.5vw,21px);letter-spacing:-.04em;line-height:1.45;color:#fff}
 .mroll{margin-top:clamp(34px,4vw,56px);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mroll .tr{display:flex;gap:clamp(16px,2.2vw,34px);width:max-content;animation:mq var(--dur,40s) linear infinite}
 .mroll:hover .tr{animation-play-state:paused}
@@ -254,7 +264,6 @@ ul{list-style:none}
 .mcard .ph{aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid rgba(255,255,255,.9);background:#222;position:relative}
 .mcard img{width:100%;height:100%;object-fit:cover}
 .mcard h5{margin-top:14px;font-family:var(--ff-h);font-weight:700;font-size:clamp(15px,1.5vw,20px);letter-spacing:-.04em;line-height:1.3}
-.mcard p{font-size:14px;color:#d5a6ff;font-weight:600;margin-top:2px}
 .brand .note{margin-top:20px;text-align:center;font-size:13px;color:rgba(255,255,255,.55)}
 .brand .foot{margin-top:clamp(40px,5vw,70px);text-align:center;font-family:var(--ff-h);font-weight:500;font-size:clamp(17px,2.2vw,32px);letter-spacing:-.04em;line-height:1.4}
 .brand .foot b{display:block;font-weight:800;font-size:clamp(24px,3.4vw,50px);letter-spacing:-.05em}
@@ -270,11 +279,16 @@ ul{list-style:none}
 .vs{margin-top:clamp(50px,6vw,90px);display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1220px;margin-inline:auto}
 .vs .col{text-align:center;font-family:var(--ff-h);font-weight:700;font-size:clamp(16px,2.1vw,30px);letter-spacing:-.05em}
 .vs .col>*{padding:clamp(14px,2vw,28px) 10px;border-bottom:1px solid rgba(0,0,0,.12)}
-.vs .they{background:linear-gradient(180deg,#eee,#dcdcdc);color:#333;border-radius:10px 0 0 10px;padding-bottom:clamp(14px,2vw,26px)}
+.vs .they{background:linear-gradient(180deg,#f7f7f7,#ededed);color:#333;border-radius:10px 0 0 10px;padding-bottom:clamp(14px,2vw,26px)}
 .vs .they h3{font-size:1.15em;font-weight:800}
-.vs .we{background:linear-gradient(180deg,#7a1fb0,#56007a 60%,#3d0058);color:#fff;border-radius:12px;padding:clamp(14px,2.6vw,40px) 0 clamp(20px,3vw,46px);box-shadow:0 30px 70px rgba(86,0,122,.6)}
+.vs .we{background:linear-gradient(180deg,#7a1fb0,#56007a 60%,#3d0058);color:#fff;border-radius:12px;padding:0 0 clamp(20px,3vw,46px);box-shadow:0 30px 70px rgba(86,0,122,.6)}
 .vs .we>*{border-bottom-color:rgba(255,255,255,.2)}
-.vs .we h3 img{height:clamp(24px,3.4vw,48px);width:auto;margin:0 auto}
+.vs .we h3{padding-block:clamp(22px,3.4vw,50px)}
+.vs .we h3 img{height:clamp(30px,4.4vw,62px);width:auto;margin:0 auto;transform:translateX(clamp(5px,.85vw,12px))}
+.vs .sum .down{display:inline-block;width:.9em;height:.9em;margin-left:.18em;vertical-align:-.08em;stroke:#ff4b45;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.vs .sum .pc{display:inline-block}
+.vs .sum .pc.go{animation:pcpop .7s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes pcpop{0%{transform:scale(1);filter:none}45%{transform:scale(1.28);filter:drop-shadow(0 0 16px rgba(255,201,60,.95))}100%{transform:scale(1);filter:drop-shadow(0 0 8px rgba(255,201,60,.5))}}
 .vs .col .sum{border:0;margin:clamp(12px,1.6vw,22px) clamp(10px,2vw,36px) 0;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:clamp(14px,2vw,26px) clamp(14px,2.4vw,34px)}
 .vs .they .sum{background:#2b2b2b;color:#bbb}
 .vs .we .sum{background:#160020}
@@ -283,11 +297,11 @@ ul{list-style:none}
 .vs .we .sum small{color:#ffd35a}
 .vs .arrow{display:inline-block;transform:translateY(-.05em)}
 .struct .calc-h{margin-top:clamp(90px,10vw,150px);text-align:center}
-.struct .calc-h .title{font-size:clamp(30px,4.6vw,64px);margin-top:6px}
+.struct .calc-h .title{margin-top:6px}
 
 /* 수익 계산기 */
-.ptabs{margin:clamp(24px,3vw,40px) auto 0;display:flex;width:fit-content;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px}
-.ptabs button{font-family:var(--ff-h);font-weight:700;font-size:clamp(14px,1.5vw,18px);padding:10px clamp(18px,2.6vw,34px);border-radius:999px;color:#fff;transition:.25s}
+.ptabs{margin:clamp(24px,3vw,40px) auto 0;display:grid;grid-template-columns:1fr 1fr;width:fit-content;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px}
+.ptabs button{font-family:var(--ff-h);font-weight:700;font-size:clamp(14px,1.5vw,18px);padding:10px clamp(18px,2.6vw,34px);border-radius:999px;color:#fff;transition:.25s;text-align:center;white-space:nowrap}
 .ptabs button.on{background:#fff;color:var(--p)}
 .pgrid{margin-top:clamp(22px,2.6vw,34px);display:grid;grid-template-columns:1.15fr 1fr;border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .p-in{background:#fff;color:#111;padding:clamp(22px,3vw,44px)}
@@ -329,7 +343,6 @@ ul{list-style:none}
 .ptotal div{background:rgba(0,0,0,.25);border-radius:12px;padding:12px}
 .ptotal span{display:block;font-size:12.5px;opacity:.8}
 .ptotal b{font-family:var(--ff-h);font-weight:800;font-size:clamp(17px,1.8vw,22px);letter-spacing:-.03em}
-.pnote{margin-top:18px;font-size:13px;color:rgba(255,255,255,.55);text-align:center;max-width:860px;margin-inline:auto}
 
 /* ================= 보가LAB ================= */
 .lab{background:#f1eff2;padding:clamp(64px,7vw,104px) 0 clamp(70px,8vw,120px);position:relative;overflow:hidden}
@@ -369,7 +382,7 @@ ul{list-style:none}
 .about .eye{font-family:var(--ff-h);font-weight:800;font-size:15px;letter-spacing:.22em;color:var(--p)}
 .about .big{margin-top:14px;font-family:var(--ff-h);font-weight:800;font-size:clamp(28px,4.4vw,62px);letter-spacing:-.05em;line-height:1.24}
 .about .big em{font-style:normal;color:var(--p)}
-.about .lead{margin-top:20px;font-size:clamp(15.5px,1.5vw,20px);color:#444;max-width:720px}
+.about .lead{margin-top:20px;font-size:clamp(15.5px,1.5vw,20px);color:#444}
 .ov{margin-top:clamp(34px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,26px)}
 .ov div{border-radius:22px;padding:clamp(24px,3vw,42px);background:var(--cream);border:1px solid #ece6da}
 .ov div:last-child{background:var(--p);color:#fff;border-color:var(--p)}
@@ -388,27 +401,38 @@ ul{list-style:none}
 .biz b{font-family:var(--ff-h);font-weight:800;font-size:15px;color:#e2c2ff;letter-spacing:.06em}
 .biz h4{font-family:var(--ff-h);font-weight:800;font-size:clamp(21px,2.3vw,31px);letter-spacing:-.05em}
 .biz p{margin-top:8px;font-size:14.5px;line-height:1.7;opacity:.9}
-.stores{margin-top:clamp(50px,6vw,90px);border:2px solid #111;border-radius:24px;padding:clamp(22px,3vw,44px);display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,50px);align-items:center}
-.stores h3{font-family:var(--ff-h);font-weight:800;font-size:clamp(22px,2.6vw,36px);letter-spacing:-.05em;line-height:1.25}
+.stores{margin-top:clamp(50px,6vw,90px);border:2px solid #111;border-radius:24px;padding:clamp(22px,3vw,44px);display:grid;grid-template-columns:auto minmax(220px,.62fr) 1fr;gap:clamp(18px,2.6vw,40px);align-items:start;scroll-margin-top:calc(var(--hd) + 16px)}
+.stores h3{font-family:var(--ff-h);font-weight:800;font-size:clamp(22px,2.6vw,36px);letter-spacing:-.05em;line-height:1.25;padding-top:10px;white-space:nowrap}
 .stores h3 small{display:block;font-size:13px;letter-spacing:.2em;color:var(--p);margin-bottom:6px}
-.stores ul{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stores li{background:var(--cream);border-radius:14px;padding:16px 14px;text-align:center;transition:background .2s,color .2s}
-.stores li a{display:block}
-.stores li:has(a):hover{background:var(--p);color:#fff}
-.stores li span{display:block;font-size:13px;opacity:.65}
-.stores li b{font-family:var(--ff-h);font-weight:700;font-size:clamp(15px,1.45vw,19px);letter-spacing:-.04em}
+.st-list{display:grid;gap:10px}
+.st-list button{display:block;width:100%;text-align:center;background:var(--cream);border:2px solid transparent;border-radius:14px;padding:14px 12px;transition:border-color .2s,background .2s}
+.st-list button:hover{border-color:#d9c3ee}
+.st-list button.on{border-color:var(--p);background:#fff;box-shadow:0 6px 18px rgba(86,0,122,.12)}
+.st-list b{display:block;font-family:var(--ff-h);font-weight:900;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.05em;color:var(--p);line-height:1.25}
+.st-list span{display:block;margin-top:4px;font-size:13px;color:#888}
+.stores>*{min-width:0}
+.st-map{position:relative;border-radius:14px;overflow:hidden;background:#eee;aspect-ratio:16/10}
+.st-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.st-map a{position:absolute;right:12px;top:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;background:var(--p);color:#fff;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.st-map a:hover{background:var(--p-hi)}
+.st-br{margin-top:14px;display:flex;align-items:center;gap:clamp(10px,1.6vw,22px)}
+.st-br>b{flex:none;font-family:var(--ff-h);font-weight:800;font-size:clamp(13px,1.2vw,16px);letter-spacing:-.04em;color:#555;line-height:1.3}
+.st-br ul{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:clamp(6px,1.2vw,16px)}
+.st-br li{flex:0 1 72px;min-width:0;text-align:center;animation:stin .35s both}
+.st-br li img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 5px rgba(0,0,0,.2)}
+.st-br li span{display:block;margin-top:5px;font-family:var(--ff-h);font-weight:700;font-size:clamp(10px,1vw,13px);letter-spacing:-.06em;white-space:nowrap}
+@keyframes stin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* ================= 창업 비용 ================= */
 .cost{background:var(--cream);padding:clamp(64px,7vw,104px) 0 clamp(70px,8vw,110px);border-inline:clamp(8px,1.4vw,20px) solid var(--p)}
-.cost .arc{display:block;width:min(400px,70%);margin:0 auto -6px;overflow:visible}
-.cost .arc text{font-family:var(--ff-h);font-weight:900;font-size:26px;fill:var(--p);letter-spacing:.02em}
 .cost .title{color:var(--p);text-shadow:0 5px 0 rgba(86,0,122,.14)}
-.cost .sub{margin-top:12px;color:#555;font-size:clamp(14.5px,1.35vw,17px)}
-.ctable{margin:clamp(30px,4vw,54px) auto 0;max-width:1000px;width:100%;border-collapse:collapse;background:#fff;font-size:clamp(14.5px,1.5vw,19px)}
+.cost .title .k{color:#111}
+.cost .vat{max-width:1000px;margin:clamp(30px,4vw,54px) auto 6px;text-align:right;font-size:13.5px;color:#888}
+.ctable{margin:0 auto;max-width:1000px;width:100%;border-collapse:collapse;background:#fff;font-size:clamp(14.5px,1.5vw,19px)}
 .ctable th,.ctable td{padding:clamp(12px,1.5vw,18px) clamp(8px,1.6vw,20px);text-align:center;border-bottom:1px solid #e8e2d6}
 .ctable thead th{background:#f0e9dc;font-family:var(--ff-h);font-weight:700;border-top:2px solid #111;border-bottom:1px solid #111}
 .ctable tbody th{font-family:var(--ff-h);font-weight:700;background:#faf6ee}
-.ctable td b{color:var(--p);font-weight:800}
+.ctable td b{color:#e3342f;font-weight:800}
 .ctable tr{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
 .ctable.in tr{opacity:1;transform:none}
 .ctotal{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--p);color:#fff;border-radius:0 0 14px 14px;overflow:hidden}
@@ -416,7 +440,7 @@ ul{list-style:none}
 .ctotal div+div{background:var(--p-deep)}
 .ctotal span{display:block;font-family:var(--ff-h);font-weight:600;font-size:clamp(14px,1.4vw,18px);opacity:.9}
 .ctotal b{white-space:nowrap;display:block;font-family:var(--ff-h);font-weight:800;font-size:clamp(24px,3.6vw,50px);letter-spacing:-.04em;line-height:1.2}
-.cost .fine{max-width:1000px;margin:16px auto 0;font-size:13.5px;color:#777;line-height:1.8}
+.cost .fine{max-width:1000px;margin:16px auto 0;font-size:13.5px;color:#777;line-height:1.8;text-align:right}
 
 /* ================= 문의 ================= */
 .contact{position:relative;background:linear-gradient(180deg,var(--cream) 0 clamp(300px,34vw,470px),transparent 0),var(--p);padding:clamp(64px,7vw,100px) 0 clamp(70px,8vw,110px);overflow:hidden}
@@ -440,8 +464,6 @@ ul{list-style:none}
 .ft .in{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 .ft img{width:160px}
 .ft .tag{margin-top:14px;font-family:var(--ff-h);font-weight:500;font-size:16px;color:#fff}
-.ft nav{display:flex;gap:10px 24px;flex-wrap:wrap;align-content:flex-start;max-width:520px}
-.ft nav a:hover{color:#fff}
 .ft .copy{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
 
 .toast{position:fixed;left:50%;bottom:110px;translate:-50% 30px;background:#111;color:#fff;padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.35s;z-index:99;white-space:nowrap;max-width:calc(100% - 32px)}
@@ -452,6 +474,7 @@ ul{list-style:none}
   .hd nav{display:none}.hd .cta{display:none}.burger{display:block}
   .qbar .say{display:none}
   .stores{grid-template-columns:1fr}
+  .stores h3{padding-top:0}
 }
 @media (max-width:900px){
   .qbar{padding:10px 12px;gap:8px;width:100%;border-radius:14px 14px 0 0}
@@ -465,39 +488,40 @@ ul{list-style:none}
   .biz ul{grid-template-columns:1fr}
   .biz li{min-height:260px}
   .bstr{grid-template-columns:1fr}
+  .btabs span{display:none}
   .lab .side{display:none}
   .feat .row,.mini{grid-template-columns:1fr}
   .feat .ph,.feat .row.flip .ph{order:0;border:0;border-top:1px solid #111}
   .mini>div+div{border-left:0;border-top:1px solid #111}
-  .stores ul{grid-template-columns:1fr 1fr}
+  .st-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-map{aspect-ratio:4/3}
+  .st-br{flex-direction:column;align-items:flex-start}
+  .st-br ul{width:100%}
 }
 @media (max-width:640px){
   :root{--hd:60px}
   .wrap{width:calc(100% - 36px)}
   .hd .logo{width:124px}
   .hero{min-height:max(100svh,700px);padding-top:calc(var(--hd) + 9vh)}
-  .hero .bg{background-size:auto 62%;background-position:center bottom;background-color:#0b080e}
+  .hero .bg{background-size:auto 80%;background-position:center bottom;background-color:#0f0a14}
   .hero::before{background:linear-gradient(180deg,rgba(11,8,14,1) 0%,rgba(11,8,14,.96) 40%,rgba(11,8,14,.5) 62%,rgba(11,8,14,.1) 82%,rgba(11,8,14,.5) 100%),radial-gradient(90% 40% at 50% 26%,rgba(86,0,122,.5),transparent 70%)}
-  .hero h1 .w{display:block}
-  .hero h1 .hl{margin:.12em 0 0}
   .orbs{grid-template-columns:1fr 1fr;width:min(350px,92%);gap:14px}
   .orb span{font-size:16px}.orb b{font-size:21px}
   .support .dishA{left:-70px;top:-30px;width:150px;opacity:.55}.support .dishB{right:-60px;top:auto;bottom:-40px;width:140px;opacity:.55}
   .bene .no{font-size:22px}
-  .plus3{grid-template-columns:1fr auto 1fr;gap:10px 8px;max-width:340px}
-  .plus3 .x.br{display:none}
+  .plus3{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 8px;max-width:340px}
+  .plus3 .b{width:88px}
+  .plus3 .x.br{flex-basis:100%;height:0;overflow:hidden}
   .onebox .lab{padding:9px 16px;border-radius:14px;font-size:19px;gap:9px}
   .onebox .lab img{height:20px}
   .combo .float{scale:.55}
   .mbr{display:inline}
   .rxbar{flex-direction:column;border-radius:26px;gap:10px}
-  .season{grid-template-columns:1fr 1fr;row-gap:24px}
-  .season .ring{grid-column:1/-1;order:-1;width:min(330px,88%);margin:0 auto}
-  .season .side img{width:120px}
-  .btabs{grid-template-columns:1fr}
-  .btabs button{border-right:0;border-bottom:1px solid #e5e5e5}
+  .sky{--sk:42px}
+  .btabs button{flex-direction:column;text-align:center;gap:6px;padding:10px 2px}
   .btabs span{display:none}
-  .btabs img{width:44px}
+  .btabs img{width:42px}
+  .btabs b{font-size:12.5px;letter-spacing:-.07em}
   .vs .col{font-size:15px}
   .vs .col .sum{flex-direction:column;gap:2px;margin-inline:8px}
   .psubs{grid-template-columns:1fr}
@@ -524,6 +548,7 @@ ul{list-style:none}
       <a href="#structure">매출&amp;수익</a>
       <a href="#bogalab">보가LAB</a>
       <a href="#about">회사소개</a>
+      <a href="#stores">매장찾기</a>
       <a href="#cost">창업비용</a>
     </nav>
     <a href="#contact" class="cta">창업문의</a>
@@ -531,17 +556,17 @@ ul{list-style:none}
   </div>
 </header>
 <div class="drawer" id="drawer">
-  <a href="#support">창업혜택</a><a href="#brand">브랜드</a><a href="#structure">매출&amp;수익</a><a href="#bogalab">보가LAB</a><a href="#about">회사소개</a><a href="#cost">창업비용</a>
+  <a href="#support">창업혜택</a><a href="#brand">브랜드</a><a href="#structure">매출&amp;수익</a><a href="#bogalab">보가LAB</a><a href="#about">회사소개</a><a href="#stores">매장찾기</a><a href="#cost">창업비용</a>
   <a href="#contact" class="go">창업문의</a>
 </div>
 
 <main>
 <!-- ================= 히어로 ================= -->
 <section class="hero" id="main">
-  <div class="bg" role="img" aria-label="국밥, 냉면, 육회가 놓인 테이블"></div>
+  <div class="bg" role="img" aria-label="냉면, 국밥, 육회가 놓인 테이블"></div>
   <div class="c">
-    <p class="sub">지극히 평범한 사람들이 만들어 내는</p>
-    <h1><span class="w">비범의 가치,</span> <span class="w"><span class="hl">보통의가치</span></span></h1>
+    <h1><span class="hl"><span class="t">보통의가치</span></span></h1>
+    <p class="sub">지극히 <b>평범한 사람들</b>이<br />만들어내는 <b>비범의 가치</b></p>
     <ul class="orbs">
       <li class="orb"><span>하나의 주방</span><b>여러 브랜드</b></li>
       <li class="orb"><span>설계 원가율</span><b>30%</b></li>
@@ -554,8 +579,6 @@ ul{list-style:none}
 <!-- ================= 창업혜택 ================= -->
 <section class="support" id="support">
   <div class="top">
-    <img class="dish dishA" src="../images/hyeja-pork-spicy.webp" alt="" />
-    <img class="dish dishB" src="../images/menu-yuk-1.jpg" alt="" />
     <div class="wrap">
       <p class="kicker rv">가맹비 · 해지위약금 부담 없이</p>
       <h2 class="title rv d1">하나의 주방으로 시작하는<br /><span class="gold">여러 브랜드 창업</span></h2>
@@ -564,7 +587,7 @@ ul{list-style:none}
   <div class="cards grid-p">
     <div class="wrap">
       <ul class="bene">
-        <li class="rv">
+        <li class="rv" style="--sd:.4s">
           <span class="no">01</span>
           <p class="who">보통의가치 <b>전 브랜드</b></p>
           <p class="what">가맹비</p>
@@ -577,7 +600,7 @@ ul{list-style:none}
           <p class="val gold">월 20만원</p>
           <p class="fine">월 매출 3천만원 이상일 때만</p>
         </li>
-        <li class="rv d2">
+        <li class="rv d2" style="--sd:.7s">
           <span class="no">03</span>
           <p class="who">묶지 않는 <b>계약</b></p>
           <p class="what">해지위약금</p>
@@ -593,15 +616,14 @@ ul{list-style:none}
       </ul>
     </div>
   </div>
-  <div class="mq" aria-hidden="true"><div class="tr" data-mq="ORDINARY VALUE|보통의가치|Everything about K-foods"></div></div>
+  <div class="mq" aria-hidden="true"><div class="tr" data-mq="보통의가치|ORDINARY VALUE"></div></div>
 </section>
 
 <!-- ================= 문제 제기 ================= -->
 <section class="why" id="why">
   <div class="top">
     <div class="wrap">
-      <h2 class="title rv">매출은 오르는데, <span class="gold">남는 돈</span></h2>
-      <p class="pill rv d1">왜 그대로인지 알고 계신가요?</p>
+      <h2 class="title rv">매출은 오르는데,<br /><span class="gold">남는 돈</span>은 왜 그대로일까요?</h2>
     </div>
   </div>
   <div class="wave" style="--c:#111"></div>
@@ -611,17 +633,17 @@ ul{list-style:none}
         <li class="rv" data-n="1">
           <h3>팔수록 줄어드는 <em>마진</em></h3>
           <p>높은 원가율과 본사 물류마진. 매출이 늘어도 재료비가 먼저 빠져나갑니다.</p>
-          <div class="bar" style="--w:86%"><i></i></div><small><span>원가 부담</span><span>높음</span></small>
+          <p class="fix"><i></i><span>원가율 30%로 설계</span></p>
         </li>
         <li class="rv d1" data-n="2">
           <h3>계절을 타는 <em>단일 메뉴</em></h3>
           <p>한 가지 메뉴만으로는 계절과 시간대에 따라 주방이 쉬는 날이 생깁니다.</p>
-          <div class="bar" style="--w:72%"><i></i></div><small><span>비수기 공백</span><span>큼</span></small>
+          <p class="fix"><i></i><span>계절별 브랜드 조합</span></p>
         </li>
         <li class="rv d2" data-n="3">
           <h3>끝나지 않는 <em>사장님 업무</em></h3>
           <p>리뷰 답글, 광고 조정, 정산 확인. 장사가 끝나도 하루가 끝나지 않습니다.</p>
-          <div class="bar" style="--w:92%"><i></i></div><small><span>운영 부담</span><span>매일</span></small>
+          <p class="fix"><i></i><span>보가LAB으로 자동화</span></p>
         </li>
       </ul>
       <p class="say rv">더 열심히 하는 것만으로는 바뀌지 않습니다.<b>이제 <em>구조</em>를 바꿔야 합니다.</b></p>
@@ -641,13 +663,15 @@ ul{list-style:none}
     <div class="onebox rv">
       <div class="lab"><img src="../images/logo-white.png" alt="보통의가치" /> 1개 매장</div>
       <div class="plus3">
-        <div class="b pop" style="background:#E05E25"><img src="../images/brand-hyeja-white.png" alt="혜자국밥" /></div>
+        <div class="b pop"><img src="../images/logo-c-hyeja.jpg" alt="혜자국밥" /></div>
         <span class="x">+</span>
-        <div class="b pop" style="background:#fff;transition-delay:.12s"><img src="../images/brand-gomyung.png" alt="고명희냉면" /></div>
+        <div class="b pop" style="transition-delay:.1s"><img src="../images/logo-c-wanseung.jpg" alt="완승해장국" /></div>
+        <span class="x">+</span>
+        <div class="b pop" style="transition-delay:.2s"><img src="../images/logo-c-yuktang.jpg" alt="육회탕쾌" /></div>
         <span class="x br">+</span>
-        <div class="b y pop" style="background:#b3262e;transition-delay:.24s"><img src="../images/brand-yukyeon-white.png" alt="육연회담" /></div>
+        <div class="b z pop" style="transition-delay:.3s"><img src="../images/logo-c-jumeok.jpg" alt="주먹아구찜" /></div>
         <span class="x">+</span>
-        <div class="b soon pop" style="transition-delay:.36s"><p><span>COMING SOON</span>해장국 · 김치찜<br />아구찜</p></div>
+        <div class="b pop" style="transition-delay:.4s"><img src="../images/logo-c-gomyeong.jpg" alt="고명희냉면" /></div>
       </div>
     </div>
     <div class="rxbar rv">
@@ -655,7 +679,7 @@ ul{list-style:none}
       <span class="slot gold-wrap" id="slot"><em class="gold">국밥</em><em class="gold" style="font-weight:500">+</em><em class="gold">냉면</em></span>
     </div>
     <ul class="rxchips rv d1"><li>상권</li><li>주방설비</li><li>영업시간</li><li>인력</li><li>배달 수요 데이터</li></ul>
-    <p class="desc rv d2">무조건 묶어 팔지 않습니다. 매장을 진단하고, 사장님 가게에 맞는 브랜드 조합만 처방합니다.</p>
+    <p class="desc rv d2">매장을 분석·진단하고, 사장님 가게에 맞는 브랜드 조합으로 처방합니다.</p>
   </div>
 </section>
 
@@ -670,27 +694,14 @@ ul{list-style:none}
   <div class="wave" style="--c:#56007a"></div>
   <div class="body">
     <div class="wrap">
-      <div class="season">
-        <div class="side l rv">
-          <img src="../images/hyeja-sundae.webp" alt="혜자국밥 순대국밥" />
-          <div class="ic">❄</div>
-          <b>겨울</b>
+      <div class="clkwrap rv" id="clk">
+        <div class="stage">
+          <div class="sky" aria-hidden="true"><svg class="sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9" fill="#f2b705"/><g stroke="#f2b705" stroke-width="3.5" stroke-linecap="round"><line x1="24" y1="4" x2="24" y2="9"/><line x1="24" y1="39" x2="24" y2="44"/><line x1="4" y1="24" x2="9" y2="24"/><line x1="39" y1="24" x2="44" y2="24"/><line x1="10" y1="10" x2="13.5" y2="13.5"/><line x1="34.5" y1="34.5" x2="38" y2="38"/><line x1="10" y1="38" x2="13.5" y2="34.5"/><line x1="34.5" y1="13.5" x2="38" y2="10"/></g></svg><svg class="moon" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 30A15 15 0 0 1 30 6z" fill="#3b4cc0"/></svg></div>
+          <svg class="clk" viewBox="-50 -30 420 380" role="img" aria-label="브랜드 시계: 아침 완승해장국, 점심 혜자국밥, 오후 고명희냉면, 저녁 주먹아구찜, 야식 육회탕쾌"></svg>
         </div>
-        <div class="ring" id="ring">
-          <img class="a" src="../images/brand-hyeja-white.png" alt="혜자국밥" />
-          <img class="b" src="../images/brand-gomyung.png" alt="고명희냉면" />
-          <img class="c" src="../images/brand-yukyeon-white.png" alt="육연회담" />
-        </div>
-        <div class="side r rv d1">
-          <img src="../images/menu-go-1.jpg" alt="고명희냉면" />
-          <div class="ic">☀</div>
-          <b>여름</b>
-        </div>
+        <p class="clkcap"><b class="clkt">아침</b>엔 <b class="clkn">완승해장국</b></p>
       </div>
-      <p class="line rv">
-        든든한 한 끼는 <b class="o">혜자국밥</b>이, 더운 계절은 <b class="bl">고명희냉면</b>이,<br />
-        저녁과 야식은 <b class="r">육연회담</b>이 <u><b>빈 시간 없이 매출을 채웁니다.</b></u>
-      </p>
+      <p class="line rv">아침부터 야식까지, <u><b>매출 시계는 멈추지 않습니다.</b></u></p>
     </div>
   </div>
 </section>
@@ -700,20 +711,17 @@ ul{list-style:none}
   <div class="wrap">
     <h2 class="title t-center rv" style="font-size:clamp(30px,4.8vw,68px)">보통의가치가 만든 브랜드 라인업</h2>
     <div class="btabs rv d1" id="btabs" role="tablist">
-      <button class="on" data-k="hyeja" role="tab"><img src="../images/hyeja-sundae-spicy.webp" alt="" /><div><b>혜자국밥</b><span>진한 국물, 두툼한 고기. 든든한 국밥 한 그릇</span></div></button>
-      <button data-k="go" role="tab"><img src="../images/menu-go-1.jpg" alt="" /><div><b>고명희냉면</b><span>30년 수제 레시피, 과일로 우려낸 육수</span></div></button>
-      <button data-k="yuk" role="tab"><img src="../images/menu-yuk-1.jpg" alt="" /><div><b>육연회담</b><span>매일 당일 공수한 육회 · 연어 · 초밥</span></div></button>
+      <button class="on" data-k="hyeja" role="tab"><img src="../images/logo-c-hyeja.jpg" alt="" /><div><b>혜자국밥</b><span>한 국자 더 담는 마음으로, 혜자스럽게</span></div></button>
+      <button data-k="wanseung" role="tab"><img src="../images/logo-c-wanseung.jpg" alt="" /><div><b>완승해장국</b><span>진-한 한 그릇, 오늘도 완승!</span></div></button>
+      <button data-k="yuktang" role="tab"><img src="../images/logo-c-yuktang.jpg" alt="" /><div><b>육회탕쾌</b><span>육회 · 연어 · 비빔밥에 탕까지</span></div></button>
+      <button data-k="jumeok" role="tab"><img src="../images/logo-c-jumeok.jpg" alt="" /><div><b>주먹아구찜</b><span>아구찜 한 주먹, 한 움큼</span></div></button>
+      <button data-k="gomyeong" role="tab"><img class="wh" src="../images/logo-c-gomyeong.jpg" alt="" /><div><b>고명희냉면</b><span>30년의 노하우, 한 그릇의 냉면에 담다</span></div></button>
     </div>
     <div class="bpanel" id="bpanel"></div>
   </div>
   <div class="mroll" id="mroll"><div class="tr" id="mtr"></div></div>
-  <div class="wrap">
-    <p class="note" id="bnote"></p>
-    <p class="foot rv">국밥 · 냉면 · 육회 · 초밥<b>서로 다른 수요를 흡수하는 <span class="gold">브랜드 라인업</span></b></p>
-    <div class="soon rv"><span>COMING SOON</span><ul><li>막내해장국</li><li>큰이모김치찜</li><li>주먹아구찜</li></ul></div>
-  </div>
 </section>
-<div class="mq light" aria-hidden="true"><div class="tr" data-mq="혜자국밥|고명희냉면|육연회담|ORDINARY VALUE"></div></div>
+<div class="mq light" aria-hidden="true"><div class="tr" data-mq="혜자국밥|완승해장국|육회탕쾌|주먹아구찜|고명희냉면"></div></div>
 
 <!-- ================= 수익 구조 ================= -->
 <section class="struct" id="structure">
@@ -727,7 +735,7 @@ ul{list-style:none}
         <p>가맹비 부담</p>
         <p>매출 비례 로열티 <span class="arrow">↑</span></p>
         <p>중도 해지 시 위약금</p>
-        <div class="sum"><small>사장님 몫</small><b>줄어드는 구조</b></div>
+        <div class="sum"><small>사장님 몫</small><b>줄어드는 구조<svg class="down" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6 7 4-4 8 8"/><path d="M21 11v6h-6"/></svg></b></div>
       </div>
       <div class="col we">
         <h3><img src="../images/logo-white.png" alt="보통의가치" /></h3>
@@ -735,14 +743,14 @@ ul{list-style:none}
         <p>가맹비 면제</p>
         <p>로열티 정액 월 20만원</p>
         <p>해지위약금 없음</p>
-        <div class="sum"><small>브랜드 설계 원가율</small><b class="gold"><span class="cnt" data-to="30">30</span>%</b></div>
+        <div class="sum"><small>브랜드 설계 원가율</small><b class="gold pc"><span class="cnt" data-to="30">30</span>%</b></div>
       </div>
     </div>
 
     <div class="calc-h" id="profit">
-      <p class="kicker rv">발주 · 원가 · 운영이 단순해지면</p>
-      <h2 class="title rv d1">수익, <span class="gold">직접 계산</span>해 보세요</h2>
-      <div class="ptabs rv" role="tablist" aria-label="운영 방식"><button role="tab" class="on" aria-selected="true" data-mode="solo">단독 매장</button><button role="tab" aria-selected="false" data-mode="shop">기존 매장 샵인샵</button></div>
+      <p class="kicker rv">원가율 30%의 차이</p>
+      <h2 class="title rv d1">매출은 같아도, <br class="mbr" /><span class="gold">남는 돈</span>이 다릅니다</h2>
+      <div class="ptabs rv" role="tablist" aria-label="운영 방식"><button role="tab" class="on" aria-selected="true" data-mode="solo">브랜드 단독 운영</button><button role="tab" aria-selected="false" data-mode="shop">샵인샵 운영</button></div>
     </div>
     <div class="pgrid rv">
       <div class="p-in" id="p-in"></div>
@@ -755,7 +763,6 @@ ul{list-style:none}
         <div class="ptotal"><div><span id="p-tl">월 총비용</span><b id="p-total">0만 원</b></div><div><span id="p-invl">신규 투자비</span><b id="p-inv">3,500만 원</b></div></div>
       </div>
     </div>
-    <p class="pnote">기본값은 기획서(혜자국밥) 기준입니다. 계산 결과는 참고값이며 수익을 보장하지 않습니다. 세금·보증금·초도 재고·운전자금은 포함하지 않았습니다. 샵인샵 추가 투자비는 VAT 별도입니다.</p>
   </div>
 </section>
 
@@ -802,7 +809,7 @@ ul{list-style:none}
   <div class="wrap">
     <span class="eye rv">ORDINARY VALUE</span>
     <h2 class="big rv d1">세상을 움직이는 건 특별한 누군가가 아닌<br /><em>보통의 사람들</em>입니다</h2>
-    <p class="lead rv d2">평범한 한 끼 뒤에는 매일 묵묵히 제 몫을 해내는 사람들이 있습니다. 보통의가치는 그 성실함이 가장 비범한 가치라고 믿습니다.</p>
+    <p class="lead rv d2">평범한 한 끼 뒤에는 매일 묵묵히 제 몫을 해내는 사람들이 있습니다.<br />보통의가치는 그 성실함이 가장 비범한 가치라고 믿습니다.</p>
     <div class="ov">
       <div class="rv"><small>ORDINARY · 보통의</small><h3>평범한 사람들</h3><p>점주, 직원, 그리고 손님. 거창하지 않아도 매일 자기 자리를 지키는 지극히 평범한 사람들이 우리 회사의 시작입니다.</p></div>
       <div class="rv d1"><small>VALUE · 가치</small><h3>비범한 가치</h3><p>그 평범한 하루가 쌓여 누군가에게는 든든한 한 끼가 되고, 누군가에게는 삶의 터전이 되는 비범한 가치가 됩니다.</p></div>
@@ -817,14 +824,13 @@ ul{list-style:none}
       </ul>
     </div>
 
-    <div class="stores rv">
-      <h3><small>OUR STORES</small>현재 운영 매장</h3>
-      <ul>
-        <li><span>혜자국밥</span><b>강동본점</b></li>
-        <li><span>혜자국밥</span><b>광주신안점</b></li>
-        <li><a href="../stores/gomyeonghee-cheonho/"><span>고명희냉면</span><b>천호점 →</b></a></li>
-        <li><a href="../stores/yukyeonhoedam-cheonho/"><span>육연회담</span><b>천호점 →</b></a></li>
-      </ul>
+    <div class="stores rv" id="stores">
+      <h3><small>STORE</small>매장 찾기</h3>
+      <ul class="st-list" id="st-list"></ul>
+      <div class="st-r">
+        <div class="st-map"><iframe id="st-map" title="매장 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a id="st-open" href="#" target="_blank" rel="noopener">네이버 지도에서 열기 ↗</a></div>
+        <div class="st-br"><b>이 매장<br />운영 브랜드</b><ul id="st-brands"></ul></div>
+      </div>
     </div>
   </div>
 </section>
@@ -832,9 +838,8 @@ ul{list-style:none}
 <!-- ================= 창업 비용 ================= -->
 <section class="cost" id="cost">
   <div class="wrap t-center">
-    <svg class="arc rv" viewBox="0 0 400 90" aria-hidden="true"><path id="arcp" d="M20 86 Q200 -8 380 86" fill="none" /><text text-anchor="middle"><textPath href="#arcp" startOffset="50%">Starting Your Ordinary Day</textPath></text></svg>
-    <h2 class="title rv d1">보통의가치 창업 비용</h2>
-    <p class="sub rv d2">신규 개설과 샵인샵(업종변경)의 항목별 참고 예산입니다. (혜자국밥 기준 · 신규 개설은 보증금 제외 · 샵인샵은 VAT 별도)</p>
+    <h2 class="title rv">보통의가치 <span class="k">창업 비용</span></h2>
+    <p class="vat">(VAT 별도)</p>
     <table class="ctable" id="ctable">
       <thead><tr><th>구분</th><th>신규 개설</th><th>샵인샵 / 업종변경</th></tr></thead>
       <tbody>
@@ -891,9 +896,8 @@ ul{list-style:none}
   <div class="wrap">
     <div class="in">
       <div><img src="../images/logo-white.png" alt="보통의가치" /><p class="tag">지극히 평범한 사람들이 만들어 내는 비범의 가치</p></div>
-      <nav aria-label="하단 메뉴"><a href="#support">창업혜택</a><a href="#brand">브랜드</a><a href="#structure">매출&amp;수익</a><a href="#bogalab">보가LAB</a><a href="#about">회사소개</a><a href="#cost">창업비용</a><a href="#contact">창업문의</a><a href="../stores/">매장안내</a><a href="#">개인정보처리방침</a></nav>
     </div>
-    <div class="copy"><span>보통의가치 · 혜자국밥 · 고명희냉면 · 육연회담</span><span>© 2026 보통의가치. All rights reserved.</span></div>
+    <div class="copy"><span>보통의가치 · 혜자국밥 · 완승해장국 · 육회탕쾌 · 주먹아구찜 · 고명희냉면</span><span>© 2026 보통의가치. All rights reserved.</span></div>
   </div>
 </footer>
 
@@ -953,7 +957,7 @@ const FORM_ENDPOINT = '';
     const el = e.target, to = +el.dataset.to, comma = el.dataset.comma, s0 = performance.now(), dur = 1500;
     const fmt = v => comma ? v.toLocaleString('ko-KR') : String(v);
     if (reduce) { el.textContent = fmt(to); return; }
-    const tick = t => { const p = Math.min(1, (t - s0) / dur), v = Math.round(to * (1 - Math.pow(1 - p, 4))); el.textContent = fmt(v); if (p < 1) requestAnimationFrame(tick); };
+    const tick = t => { const p = Math.min(1, (t - s0) / dur), v = Math.round(to * (1 - Math.pow(1 - p, 4))); el.textContent = fmt(v); if (p < 1) requestAnimationFrame(tick); else { const pc = el.closest('.pc'); if (pc) pc.classList.add('go'); } };
     requestAnimationFrame(tick);
   }), { threshold: .6 });
   $$('.cnt').forEach(el => cio.observe(el));
@@ -961,7 +965,7 @@ const FORM_ENDPOINT = '';
   /* 처방 조합: 계속 바뀜 */
   const slot = $('#slot');
   if (slot && !reduce) {
-    const COMBOS = [['국밥', '냉면'], ['국밥', '육회'], ['냉면', '초밥'], ['국밥', '초밥'], ['냉면', '육회']];
+    const COMBOS = [['국밥', '냉면'], ['해장국', '육회'], ['국밥', '아구찜'], ['냉면', '육회'], ['해장국', '아구찜'], ['국밥', '육회'], ['아구찜', '냉면'], ['해장국', '냉면']];
     const ems = [slot.children[0], slot.children[2]]; let i = 0;
     setInterval(() => {
       const prev = COMBOS[i]; i = (i + 1) % COMBOS.length; const next = COMBOS[i];
@@ -972,38 +976,97 @@ const FORM_ENDPOINT = '';
     }, 2400);
   }
 
+  /* 브랜드 시계 */
+  const clkBox = $('#clk');
+  if (clkBox) {
+    const CK = [['아침', '완승해장국', '#2b2b2b'], ['점심', '혜자국밥', '#E05E25'], ['오후', '고명희냉면', '#2f6fbf'], ['저녁', '주먹아구찜', '#E61A78'], ['야식', '육회탕쾌', '#E30016']];
+    const svg = $('.clk', clkBox), C = 160, f1 = n => n.toFixed(1);
+    const pt = (r, deg) => { const a = deg * Math.PI / 180; return [C + r * Math.sin(a), C - r * Math.cos(a)]; };
+    let s = '';
+    for (let i = 0; i < 30; i++) { const big = i % 6 === 0, [x1, y1] = pt(144, i * 12), [x2, y2] = pt(big ? 153 : 149, i * 12); s += `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="#bbb" stroke-width="${big ? 2 : 1}"/>`; }
+    CK.forEach((c, i) => { const [ax, ay] = pt(140, i * 72), [bx, by] = pt(140, i * 72 + 72), [cx, cy] = pt(64, i * 72 + 72), [dx, dy] = pt(64, i * 72);
+      s += `<path class="seg" data-i="${i}" d="M${f1(ax)} ${f1(ay)} A140 140 0 0 1 ${f1(bx)} ${f1(by)} L${f1(cx)} ${f1(cy)} A64 64 0 0 0 ${f1(dx)} ${f1(dy)}Z" fill="${c[2]}"/>`; });
+    CK.forEach((c, i) => { const [tx, ty] = pt(102, i * 72 + 36); s += `<text class="sl" x="${f1(tx)}" y="${f1(ty + 4.5)}" text-anchor="middle">${c[1]}</text>`; });
+    CK.forEach((c, i) => { const [tx, ty] = pt(158, i * 72 + 36), anc = Math.abs(tx - C) < 8 ? 'middle' : tx > C ? 'start' : 'end'; s += `<text class="tl" data-i="${i}" x="${f1(tx + (anc === 'start' ? 2 : anc === 'end' ? -2 : 0))}" y="${f1(ty + (anc === 'middle' ? 12 : 5))}" text-anchor="${anc}">${c[0]}</text>`; });
+    s += `<circle cx="160" cy="160" r="62" fill="#fff"/><g class="hand"><line x1="160" y1="160" x2="160" y2="108" stroke="#56007a" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="160" r="8" fill="#56007a"/></g>`;
+    svg.innerHTML = s;
+    const stage = $('.stage', clkBox), sky = $('.sky', clkBox), hand = $('.hand', svg), ct = $('.clkt', clkBox), cn = $('.clkn', clkBox);
+    let ck = 0, turn = 0;
+    const tick = () => {
+      $$('.seg, .tl', svg).forEach(g => g.classList.toggle('on', +g.dataset.i === ck));
+      hand.style.transform = `rotate(${turn * 360 + ck * 72 + 36}deg)`;
+      const W = stage.clientWidth, Hh = stage.clientHeight, S = sky.offsetWidth, th = Math.PI * (1 - ck / 4), rx = W / 2 - S / 2, ry = Hh * .47 - 4;
+      if (ck === 0) sky.style.transition = 'none';
+      sky.style.left = (W / 2 - S / 2 + rx * Math.cos(th)) + 'px'; sky.style.top = (Hh * .47 - S / 2 - ry * Math.sin(th)) + 'px';
+      if (ck === 0) { sky.offsetWidth; sky.style.transition = ''; }
+      sky.classList.toggle('night', ck >= 3);
+      ct.textContent = CK[ck][0]; cn.textContent = CK[ck][1];
+    };
+    tick(); addEventListener('resize', tick);
+    if (!reduce) { let timer = 0;
+      new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting && !timer) timer = setInterval(() => { ck++; if (ck === 5) { ck = 0; turn++; } tick(); }, 1500);
+        else if (!e.isIntersecting && timer) { clearInterval(timer); timer = 0; }
+      })).observe(clkBox); }
+  }
+
   /* 브랜드 라인업 */
+  const IMG = '../images/';
   const B = {
-    hyeja: { name: '혜자국밥', logo: '../images/brand-hyeja-white.png', q: '한 그릇에 담긴 어머니의 손맛',
-      str: [['진한 국물, 두툼한 고기', '돈골과 우골을 함께 우린 진한 국물에, 두툼한 고기를 넉넉히 담았습니다.'], ['국밥 9종 라인업', '혜자국밥(얼큰순대국밥) · 얼큰돼지국밥부터 장터소국밥 · 설렁탕 · 소내장탕까지 구성했습니다.'], ['다른 브랜드와 잘 맞는 조합', '국밥 + 냉면처럼 다른 브랜드와 조합하기 좋은 국밥 브랜드입니다.']],
-      note: '※ 메뉴 구성과 가격은 매장 · 배달앱에 따라 다를 수 있습니다.',
-      menu: [['hyeja-sundae-spicy.webp', '혜자국밥 (얼큰순대국밥)', '13,000원'], ['hyeja-pork-spicy.webp', '얼큰돼지국밥', '13,000원'], ['hyeja-pork.webp', '돼지국밥', '12,000원'], ['hyeja-sundae.webp', '순대국밥', '12,000원'], ['hyeja-salkogi.webp', '살코기국밥', '12,000원'], ['hyeja-salkogi-spicy.webp', '얼큰살코기국밥', '13,000원'], ['hyeja-jangteo.webp', '장터소국밥', '14,000원'], ['hyeja-seolleong.webp', '설렁탕', '14,000원'], ['hyeja-naejang.webp', '소내장탕', '14,000원'], ['hyeja-hambak.webp', '함박스테이크', '4,000원'], ['hyeja-mandu.webp', '고기왕만두', '6,000원']] },
-    go: { name: '고명희냉면', logo: '../images/brand-gomyung.png', inv: 1, q: '30년의 노하우, 한 그릇의 냉면',
-      str: [['30년 전통 수제 레시피', '30년 동안 지켜온 수제 레시피 그대로 만듭니다.'], ['과일로 우려낸 육수', '싱싱한 과일을 직접 우려낸 육수와 과일 단맛 다대기로, 먹고 나서도 속이 편안합니다.'], ['국밥 + 냉면 조합', '국밥 매장 주방에 샵인샵으로 더하기 좋은 브랜드입니다.']],
-      note: '※ 메뉴 구성은 매장에 따라 다를 수 있습니다.',
-      menu: [['menu-go-1.jpg', '고명희냉면', '시그니처'], ['menu-go-2.jpg', '물냉면', '냉면'], ['menu-go-3.jpg', '비빔냉면', '냉면'], ['menu-go-4.jpg', '불냉면', '냉면'], ['menu-go-5.jpg', '고기 · 김치찜만두', '사이드'], ['menu-go-6.jpg', '등심돈가스', '사이드']] },
-    yuk: { name: '육연회담', logo: '../images/brand-yukyeon-white.png', tall: 1, q: '매일 당일 공수한 싱싱한 재료로만',
-      str: [['매일 가락시장 공수', '매일 가락시장에서 직접 공수합니다.'], ['당일 조리 원칙', '그날 들어온 재료는 그날 조리하고 판매합니다. 다음 날로 넘기는 재료가 없습니다.'], ['21가지 한 그릇 라인업', '육회 · 연어부터 초밥, 비빔밥, 면까지 21가지 메뉴로 구성했습니다.']],
-      note: '※ 메뉴 구성은 매장에 따라 다를 수 있습니다.',
-      menu: [['menu-yuk-1.jpg', '최상급 육회', '육회 & 연어'], ['menu-yuk-2.jpg', '생연어 사시미', '육회 & 연어'], ['menu-yuk-3.jpg', '모듬초밥', '초밥'], ['menu-yuk-4.jpg', '육회초밥', '초밥'], ['menu-yuk-5.jpg', '육연비빔밥', '비빔밥'], ['menu-yuk-6.jpg', '육회들기름막국수', '면'], ['menu-yuk-7.jpg', '돈코츠라멘', '면']] },
+    hyeja: { name: '혜자국밥', logo: 'brand-hyeja-white.png', q: '한 국자 더 담는 마음으로, 혜자스럽게',
+      pt: ['우골·돈골을 함께 우린,<br>진하고 깊은 국물', '차원이 다른 얼큰함,<br>시그니처 특제 다대기', '숙성김치찌개 · 장터소국밥 · 소내장탕까지,<br>모든 메뉴 자신 있습니다'],
+      menu: [['hz_eolsundae', '얼큰순대국밥'], ['hz_dwaeji', '돼지국밥'], ['hz_eoldwaeji', '얼큰돼지국밥'], ['hz_sundae', '순대국밥'], ['hz_salkogi', '살코기국밥'], ['hz_eolsalkogi', '얼큰살코기국밥'], ['hz_jangteo', '장터소국밥'], ['hz_soyang', '소양내장탕'], ['hz_galbi', '갈비탕'], ['hz_kimchi', '삼겹김치찌개'], ['hz_tteokgalbi', '한돈떡갈비'], ['hz_sundaehansang', '순대한상'], ['hz_mandu', '왕만두'], ['hz_mandufry', '왕만두튀김']] },
+    wanseung: { name: '완승해장국', logo: 'word-wanseung.png', q: '진-한 한 그릇, 오늘도 완승!',
+      pt: ['뜨끈한 국물 한 숟갈에,<br>다시 힘이 납니다', '선지 가득 양선지해장국으로<br>속부터 꽉 채웁니다', '한 그릇 비우면,<br>오늘 하루 이길 준비 끝'],
+      menu: [['ws_yangseonji', '양선지해장국'], ['ws_soyang', '소양해장국'], ['ws_jangteo', '장터해장국'], ['ws_sundaehj', '순대해장국'], ['ws_eolsundae', '얼큰순대해장국'], ['ws_dwaeji', '돼지해장국'], ['ws_eoldwaeji', '얼큰돼지해장국'], ['ws_tteokgalbi', '떡갈비'], ['ws_sundae', '순대'], ['ws_mandu', '왕만두'], ['ws_mandufry', '왕만두튀김'], ['ws_donkatsu', '돈까스'], ['ws_jeon', '모둠전'], ['ws_buchu', '부추전'], ['ws_gamja', '감자전'], ['ws_kimchi', '김치전']] },
+    yuktang: { name: '육회탕쾌', logo: 'word-yuktang.png', tall: 1, q: '육회 · 연어 · 비빔밥에 탕까지, 유쾌통쾌한 한 상', pt: null,
+      menu: [['yt_yukhoe', '육회'], ['yt_salmon', '연어회'], ['yt_yukyeon', '육회 · 연어'], ['yt_bibim2', '육회비빔밥'], ['yt_sushi', '모둠초밥'], ['yt_noodleset', '우동 · 소바']] },
+    jumeok: { name: '주먹아구찜', logo: 'word-jumeok.png', q: '아구찜 한 주먹, 한 움큼 퍼 드리겠습니다!', pt: null,
+      menu: [['jm_agu', '아구찜'], ['jm_haemul', '해물찜'], ['jm_altang', '알탕'], ['jm_jiri', '아구지리']] },
+    gomyeong: { name: '고명희냉면', logo: 'word-gomyeong.png', q: '30년의 노하우, 한 그릇의 냉면에 담다', pt: null,
+      menu: [['gm_mul', '물냉면'], ['gm_bibim', '비빔냉면'], ['gm_yeolmu', '열무냉면'], ['gm_mukbap', '묵밥'], ['gm_tteokmandu', '떡만둣국'], ['gm_galbitang', '갈비탕'], ['gm_yukgaejang', '육개장']] },
   };
-  const panel = $('#bpanel'), mtr = $('#mtr'), bnote = $('#bnote');
-  let curB = null, auto;
+  const panel = $('#bpanel'), mtr = $('#mtr');
+  let curB = null, typeT = 0, panelSeen = false;
+  const typeQ = () => { const el = $('.bq span', panel); if (!el) return; const str = B[curB].q; clearInterval(typeT);
+    if (reduce) { el.textContent = str; return; }
+    el.textContent = ''; let k = 0; typeT = setInterval(() => { k++; el.textContent = str.slice(0, k); if (k >= str.length) clearInterval(typeT); }, 60); };
   const renderB = k => { const b = B[k];
-    panel.innerHTML = `<img class="logo${b.tall ? ' tall' : ''}" src="${b.logo}" alt="${b.name}"${b.inv ? ' style="filter:brightness(0) invert(1)"' : ''}><q>${b.q}</q>
-      <div class="bstr">${b.str.map((s, i) => `<div><i>POINT 0${i + 1}</i><h4>${s[0]}</h4><p>${s[1]}</p></div>`).join('')}</div>`;
-    const cards = b.menu.map(m => `<div class="mcard"><div class="ph"><img src="../images/${m[0]}" alt="${m[1]}" loading="lazy"></div><h5>${m[1]}</h5><p>${m[2]}</p></div>`).join('');
-    const rep = b.menu.length < 8 ? 2 : 1;
+    panel.innerHTML = `<img class="logo${b.tall ? ' tall' : ''}" src="${IMG}${b.logo}" alt="${b.name}"><p class="bq" aria-label="${b.q}"><span></span><i></i></p>`
+      + (b.pt ? `<div class="bstr">${b.pt.map((t, i) => `<div><i>POINT 0${i + 1}</i><p>${t}</p></div>`).join('')}</div>` : '');
+    const cards = b.menu.map(m => `<div class="mcard"><div class="ph"><img src="${IMG}m-${m[0]}.jpg" alt="${m[1]}" loading="lazy"></div><h5>${m[1]}</h5></div>`).join('');
+    const rep = Math.max(1, Math.ceil(10 / b.menu.length));
     mtr.innerHTML = (cards.repeat(rep)).repeat(2);
     mtr.style.setProperty('--dur', (b.menu.length * rep * 4.2) + 's');
     mtr.style.animation = 'none'; mtr.offsetWidth; mtr.style.animation = '';
-    bnote.textContent = b.note; };
+    if (panelSeen) typeQ(); };
   const showB = k => { if (k === curB) return; const first = curB === null; curB = k;
     $$('#btabs button').forEach(b => { b.classList.toggle('on', b.dataset.k === k); b.setAttribute('aria-selected', b.dataset.k === k); });
     if (first) return renderB(k);
     panel.classList.add('swap'); setTimeout(() => { renderB(k); panel.classList.remove('swap'); }, 240); };
-  $$('#btabs button').forEach(b => b.addEventListener('click', () => { clearInterval(auto); showB(b.dataset.k); }));
+  $$('#btabs button').forEach(b => b.addEventListener('click', () => showB(b.dataset.k)));
   showB('hyeja');
+  new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { panelSeen = true; typeQ(); ob.disconnect(); } }), { threshold: .3 }).observe(panel);
+
+  /* 매장 찾기 */
+  const stList = $('#st-list');
+  if (stList) {
+    const SB = { hyeja: ['혜자국밥', 'logo-c-hyeja.jpg'], wanseung: ['완승해장국', 'logo-c-wanseung.jpg'], yuktang: ['육회탕쾌', 'logo-c-yuktang.jpg'], jumeok: ['주먹아구찜', 'logo-c-jumeok.jpg'], gomyeong: ['고명희냉면', 'logo-c-gomyeong.jpg'] };
+    const STORES = [
+      { n: '강동본점', a: '서울 강동구 성안로27길 22', b: ['hyeja', 'wanseung', 'gomyeong', 'yuktang'] },
+      { n: '광주신안점', a: '광주광역시 북구 태봉로 72', b: ['hyeja'] },
+      { n: '중랑중화점', a: '서울 중랑구 중화동 291-10', b: ['gomyeong', 'hyeja'] },
+    ];
+    stList.innerHTML = STORES.map((s, i) => `<li><button type="button" data-i="${i}"><b>${s.n}</b><span>${s.a}</span></button></li>`).join('');
+    const map = $('#st-map'), open = $('#st-open'), brands = $('#st-brands');
+    const showS = i => { const s = STORES[i], q = encodeURIComponent(s.a);
+      $$('button', stList).forEach((b, k) => b.classList.toggle('on', k === i));
+      map.src = `https://www.google.com/maps?q=${q}&z=17&hl=ko&output=embed`;
+      open.href = `https://map.naver.com/p/search/${q}`;
+      brands.innerHTML = s.b.map((k, j) => `<li style="animation-delay:${j * 70}ms"><img src="${IMG}${SB[k][1]}" alt=""><span>${SB[k][0]}</span></li>`).join(''); };
+    $$('button', stList).forEach(b => b.addEventListener('click', () => showS(+b.dataset.i)));
+    showS(0);
+  }
 
   /* 문의 */
   const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2800); };
