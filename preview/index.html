@@ -411,10 +411,16 @@ ul{list-style:none}
 .st-list b{display:block;font-family:var(--ff-h);font-weight:900;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.05em;color:var(--p);line-height:1.25}
 .st-list span{display:block;margin-top:4px;font-size:13px;color:#888}
 .stores>*{min-width:0}
-.st-map{position:relative;border-radius:14px;overflow:hidden;background:#eee;aspect-ratio:16/10}
-.st-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.st-map a{position:absolute;right:12px;top:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;background:var(--p);color:#fff;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.st-map a:hover{background:var(--p-hi)}
+.st-map{position:relative;border-radius:14px;overflow:hidden;background:#f1eff2;border:1px solid #e3dde8;min-height:220px}
+.st-map .root_daum_roughmap{width:100%!important;max-width:100%;border:0!important;margin:0!important}
+.st-map .root_daum_roughmap .wrap_map{width:100%!important}
+.st-map .root_daum_roughmap[hidden]{display:none!important}
+.st-map .root_daum_roughmap .cont{display:none!important}
+.st-cover{display:none;position:absolute;inset:0 0 32px 0;z-index:4}
+@media (hover:none){.st-cover{display:block}.st-map .wrap_btn_zoom{display:none!important}}
+.st-open{position:absolute;left:10px;bottom:42px;z-index:5;display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--p);font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.22)}
+.st-open:hover{background:var(--p);color:#fff}
+.st-map .st-fb{display:flex;align-items:center;justify-content:center;min-height:220px;font-weight:700;color:var(--p);text-decoration:underline;text-underline-offset:4px}
 .st-br{margin-top:14px;display:flex;align-items:center;gap:clamp(10px,1.6vw,22px)}
 .st-br>b{flex:none;font-family:var(--ff-h);font-weight:800;font-size:clamp(13px,1.2vw,16px);letter-spacing:-.04em;color:#555;line-height:1.3}
 .st-br ul{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:clamp(6px,1.2vw,16px)}
@@ -494,7 +500,6 @@ ul{list-style:none}
   .feat .ph,.feat .row.flip .ph{order:0;border:0;border-top:1px solid #111}
   .mini>div+div{border-left:0;border-top:1px solid #111}
   .st-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .st-map{aspect-ratio:4/3}
   .st-br{flex-direction:column;align-items:flex-start}
   .st-br ul{width:100%}
 }
@@ -828,7 +833,7 @@ ul{list-style:none}
       <h3><small>STORE</small>매장 찾기</h3>
       <ul class="st-list" id="st-list"></ul>
       <div class="st-r">
-        <div class="st-map"><iframe id="st-map" title="매장 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a id="st-open" href="#" target="_blank" rel="noopener">네이버 지도에서 열기 ↗</a></div>
+        <div class="st-map" id="st-map"><a class="st-cover" id="st-cover" href="https://map.kakao.com/" target="_blank" rel="noopener" aria-label="카카오맵에서 열기"></a><a class="st-open" id="st-open" href="https://map.kakao.com/" target="_blank" rel="noopener">지도에서 열기 ↗</a></div>
         <div class="st-br"><b>이 매장<br />운영 브랜드</b><ul id="st-brands"></ul></div>
       </div>
     </div>
@@ -914,6 +919,8 @@ ul{list-style:none}
   <a class="m b" href="#contact">창업 문의하기</a>
 </form>
 <div class="toast" id="toast" role="status"></div>
+<!-- 매장 찾기 지도: 카카오맵 지도 퍼가기 -->
+<script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
 
 <script>
 /* ===== 문의 접수 주소: 정해지면 여기만 채우세요. 비어 있으면 화면 안내만 뜨고 실제로 전송되지 않습니다. ===== */
@@ -1053,16 +1060,23 @@ const FORM_ENDPOINT = '';
   if (stList) {
     const SB = { hyeja: ['혜자국밥', 'logo-c-hyeja.jpg'], wanseung: ['완승해장국', 'logo-c-wanseung.jpg'], yuktang: ['육회탕쾌', 'logo-c-yuktang.jpg'], jumeok: ['주먹아구찜', 'logo-c-jumeok.jpg'], gomyeong: ['고명희냉면', 'logo-c-gomyeong.jpg'] };
     const STORES = [
-      { n: '강동본점', a: '서울 강동구 성안로27길 22', b: ['hyeja', 'wanseung', 'gomyeong', 'yuktang'] },
-      { n: '광주신안점', a: '광주광역시 북구 태봉로 72', b: ['hyeja'] },
-      { n: '중랑중화점', a: '서울 중랑구 중화동 291-10', b: ['gomyeong', 'hyeja'] },
+      { n: '강동본점', a: '서울 강동구 성안로27길 22', b: ['hyeja', 'wanseung', 'gomyeong', 'yuktang'], m: ['1797233945736', '6p6id2acujx'] },
+      { n: '광주신안점', a: '광주광역시 북구 태봉로 72', b: ['hyeja'], m: ['1797233976947', '6p6j47u54q5'] },
+      { n: '중랑중화점', a: '서울 중랑구 중화동 291-10', b: ['gomyeong', 'hyeja'], m: ['1797233987963', '6zq3j6949zn'] },
     ];
     stList.innerHTML = STORES.map((s, i) => `<li><button type="button" data-i="${i}"><b>${s.n}</b><span>${s.a}</span></button></li>`).join('');
-    const map = $('#st-map'), open = $('#st-open'), brands = $('#st-brands');
-    const showS = i => { const s = STORES[i], q = encodeURIComponent(s.a);
+    const mapBox = $('#st-map'), brands = $('#st-brands'), made = {};
+    const showS = i => { const s = STORES[i];
       $$('button', stList).forEach((b, k) => b.classList.toggle('on', k === i));
-      map.src = `https://www.google.com/maps?q=${q}&z=17&hl=ko&output=embed`;
-      open.href = `https://map.naver.com/p/search/${q}`;
+      $$('.root_daum_roughmap', mapBox).forEach(d => d.hidden = +d.dataset.i !== i);
+      if (!made[i]) { made[i] = 1;
+        if (window.daum && daum.roughmap) {
+          const d = document.createElement('div'); d.id = 'daumRoughmapContainer' + s.m[0]; d.className = 'root_daum_roughmap root_daum_roughmap_landing'; d.dataset.i = i; mapBox.appendChild(d);
+          const w = Math.round(mapBox.clientWidth || 600), h = Math.round(Math.max(220, Math.min(360, w * .58)));
+          new daum.roughmap.Lander({ timestamp: s.m[0], key: s.m[1], mapWidth: String(w), mapHeight: String(h) }).render();
+        } else if (!$('.st-fb', mapBox)) mapBox.insertAdjacentHTML('beforeend', '<a class="st-fb" target="_blank" rel="noopener">카카오맵에서 보기 ↗</a>');
+      }
+      const kurl = 'https://map.kakao.com/?q=' + encodeURIComponent(s.a), fb = $('.st-fb', mapBox); if (fb) fb.href = kurl; $('#st-open').href = kurl; $('#st-cover').href = kurl;
       brands.innerHTML = s.b.map((k, j) => `<li style="animation-delay:${j * 70}ms"><img src="${IMG}${SB[k][1]}" alt=""><span>${SB[k][0]}</span></li>`).join(''); };
     $$('button', stList).forEach(b => b.addEventListener('click', () => showS(+b.dataset.i)));
     showS(0);
