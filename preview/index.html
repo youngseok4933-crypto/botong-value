@@ -408,7 +408,13 @@ html.sdk .pbig.neg span{color:#ff8a8a}
 .mini{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #111}
 .mini>div{padding:clamp(24px,3.4vw,50px) clamp(18px,4vw,60px)}
 .mini>div+div{border-left:1px solid #111}
-.mini h3{font-size:clamp(20px,2.3vw,32px)}
+.mini h3,.fcards h3{font-size:clamp(20px,2.3vw,32px)}
+.fcards{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #111}
+.fcards>div{padding:clamp(24px,3.4vw,50px) clamp(18px,4vw,60px)}
+.fcards>div:nth-child(even){border-left:1px solid #111}
+.fcards>div:nth-child(n+3){border-top:1px solid #111}
+.fcards .ph{min-height:0;aspect-ratio:2/1;padding:0;margin-bottom:clamp(18px,2.2vw,30px);border:1px solid #e8e4ec;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(40,0,60,.1)}
+.fcards .ph img{width:100%;height:100%;object-fit:contain;border:0;border-radius:0;box-shadow:none}
 .lab .more{margin-top:clamp(34px,4vw,56px);text-align:center}
 .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--ff-h);font-weight:700;font-size:clamp(16px,1.6vw,21px);letter-spacing:-.03em;padding:14px 34px;border-radius:999px;background:var(--p);color:#fff;transition:transform .2s,background .2s}
 .btn:hover{background:var(--p-hi);transform:translateY(-2px)}
@@ -559,7 +565,9 @@ html.sdk .pbig.neg span{color:#ff8a8a}
   .bstr{grid-template-columns:1fr}
   .btabs span{display:none}
   .lab .side{display:none}
-  .feat .row,.mini{grid-template-columns:1fr}
+  .feat .row,.mini,.fcards{grid-template-columns:1fr}
+.fcards>div:nth-child(even){border-left:0}.fcards>div+div{border-top:1px solid #111}
+.fcards .ph{border:1px solid #e8e4ec}
   .feat .ph,.feat .row.flip .ph{order:0;border:0;border-top:1px solid #111}
   .mini>div+div{border-left:0;border-top:1px solid #111}
   .stores{padding-block:18px;gap:10px}
@@ -618,7 +626,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
   .vs .they{padding-bottom:12px}
   .vs .we{padding-bottom:26px}
   .vs .they .sum b{font-size:1.12em;white-space:nowrap}
-  .vs .we .sum b{font-size:2.1em}
+  .vs .we .sum b{font-size:2.1em}.vs .we .sum b.rng{font-size:1.55em}
   .psubs{grid-template-columns:1fr}
   .ov{grid-template-columns:1fr}
   .ctable{font-size:13.5px}
@@ -668,7 +676,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
     <p class="sub">지극히 <b>평범한 사람들</b>이<br />만들어내는 <b>비범의 가치</b></p>
     <ul class="orbs">
       <li class="orb"><span>하나의 주방</span><b>여러 브랜드</b></li>
-      <li class="orb"><span>설계 원가율</span><b>30%</b></li>
+      <li class="orb"><span>설계 원가율</span><b>28%~32%</b></li>
       <li class="orb"><span>가맹비</span><b>면제</b></li>
       <li class="orb"><span>운영 자동화</span><b>보가LAB</b></li>
     </ul>
@@ -731,7 +739,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
         <li class="rv" data-n="1">
           <h3>팔수록 줄어드는 <em>마진</em></h3>
           <p>높은 원가율과 본사 물류마진. 매출이 늘어도 재료비가 먼저 빠져나갑니다.</p>
-          <p class="fix"><i></i><span>원가율 30%로 설계</span></p>
+          <p class="fix"><i></i><span>원가율 28%~32%로 설계</span></p>
         </li>
         <li class="rv d1" data-n="2">
           <h3>계절을 타는 <em>단일 메뉴</em></h3>
@@ -841,12 +849,12 @@ html.sdk .pbig.neg span{color:#ff8a8a}
         <p>가맹비 면제</p>
         <p>로열티 정액 월 20만원</p>
         <p>해지위약금 없음</p>
-        <div class="sum"><small>브랜드 설계 원가율</small><b class="gold pc"><span class="cnt" data-to="30">30</span>%</b></div>
+        <div class="sum"><small>브랜드 설계 원가율</small><b class="gold pc rng"><span class="cnt" data-to="28">28</span>%~<span class="cnt" data-to="32">32</span>%</b></div>
       </div>
     </div>
 
     <div class="calc-h" id="profit">
-      <p class="kicker rv">원가율 30%의 차이</p>
+      <p class="kicker rv">원가율 28%~32%의 차이</p>
       <h2 class="title rv d1">매출은 같아도, <br class="mbr" /><span class="gold">남는 돈</span>이 다릅니다</h2>
       <div class="ptabs rv" role="tablist" aria-label="운영 방식"><button role="tab" class="on" aria-selected="true" data-mode="solo">브랜드 단독 운영</button><button role="tab" aria-selected="false" data-mode="shop">샵인샵 운영</button></div>
     </div>
@@ -893,10 +901,16 @@ html.sdk .pbig.neg span{color:#ff8a8a}
         </div>
         <div class="ph"><img src="../images/bogalab-analytics.jpg" alt="보가LAB 운영 분석 화면" loading="lazy" /></div>
       </div>
-      <div class="mini rv">
-        <div><span class="no">03</span><h3>노출 순위 추적</h3><p>실시간 노출 랭킹과 시간대별 순위를 추적합니다.</p></div>
-        <div><span class="no">04</span><h3>현장에서 만든 프로그램</h3><p>직접 장사하며 꼭 필요했던 기능만 담았습니다.</p></div>
-      </div>
+      <div class="fcards rv">
+<div><span class="no">03</span><h3>주방 동선 시뮬레이션</h3><p>오픈 전에 실측대로 주방을 그리고, 기물 배치와 피크 시간 동선을 미리 돌려 봅니다.</p></div>
+<div><span class="no">04</span><h3>실시간 손익 분석</h3><p>매출에서 배달앱 비용 · 식자재 · 인건비를 빼고 남는 돈을 손익계산표로 바로 확인합니다.</p></div>
+<div><span class="no">05</span><h3>재고관리 (메뉴 가동률)</h3><p>발주량과 판매량을 맞춰 재료별 가동률과 남은 일수를 보여 주고, 발주할 때를 알려 드립니다.</p></div>
+<div><span class="no">06</span><h3>광고 효율 분석</h3><p>광고비 대비 노출 · 클릭 · 주문을 한눈에 보고, 효과를 숫자로 확인합니다.</p></div>
+</div>
+<div class="mini rv">
+<div><span class="no">07</span><h3>노출 순위 추적</h3><p>실시간 노출 랭킹과 시간대별 순위를 추적합니다.</p></div>
+<div><span class="no">08</span><h3>현장에서 만든 프로그램</h3><p>직접 장사하며 꼭 필요했던 기능만 담았습니다.</p></div>
+</div>
     </div>
     <p class="more rv"><a class="btn" href="https://www.xn--o39a44td9d.com/" target="_blank" rel="noopener">보가LAB 바로가기 ↗</a></p>
   </div>
@@ -918,7 +932,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
       <ul>
         <li class="rv"><img src="../images/about-brand-v2.jpg" alt="" loading="lazy" /><b>01</b><h4>브랜드 개발</h4><p>한식 프랜차이즈 브랜드 기획 · 개발<br />메뉴 개발과 레시피 표준화<br />오픈부터 운영까지 관리</p></li>
         <li class="rv d1"><img src="../images/about-auto-v2.jpg" alt="" loading="lazy" /><b>02</b><h4>운영 자동화 시스템</h4><p>통합운영 프로그램 '보가LAB'<br />리뷰 답글 · 광고 조정 · 손익 관리<br />사장님 일을 줄이는 본사</p></li>
-        <li class="rv d2"><img src="../images/about-cost-v2.jpg" alt="" loading="lazy" /><b>03</b><h4>원가 경쟁력</h4><p>브랜드 원가율 30% 설계<br />낮은 본사 물류마진<br />진짜 돈 버는 장사를 위한 구조</p></li>
+        <li class="rv d2"><img src="../images/about-cost-v2.jpg" alt="" loading="lazy" /><b>03</b><h4>원가 경쟁력</h4><p>브랜드 원가율 28%~32% 설계<br />낮은 본사 물류마진<br />진짜 돈 버는 장사를 위한 구조</p></li>
       </ul>
     </div>
 
