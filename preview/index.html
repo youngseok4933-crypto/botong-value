@@ -4,6 +4,28 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="only light" />
+<script>
+/* 삼성 인터넷의 "어두운 화면 강제 적용" 감지: 흰색 이미지를 읽은 값이 어두워지면 html에 sdk 클래스를 붙인다 */
+(function(){
+  if(!/SamsungBrowser/i.test(navigator.userAgent))return;
+  var d=document.documentElement;
+  try{if(sessionStorage.getItem('sdk')==='1')d.classList.add('sdk')}catch(e){}
+  function chk(){
+    var im=new Image();
+    im.onload=function(){try{
+      var c=document.createElement('canvas');c.width=c.height=1;
+      var x=c.getContext('2d');x.drawImage(im,0,0,1,1);
+      var on=x.getImageData(0,0,1,1).data[0]<250;
+      d.classList.toggle('sdk',on);
+      try{sessionStorage.setItem('sdk',on?'1':'0')}catch(e){}
+    }catch(e){}};
+    im.src="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><rect width="1" height="1" fill="#fff"/></svg>');
+  }
+  chk();
+  addEventListener('pageshow',chk);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});
+})();
+</script>
 <meta name="robots" content="noindex" />
 <title>보통의가치 | 지극히 평범한 사람들이 만들어 내는 비범의 가치</title>
 <meta name="description" content="보통의가치는 혜자국밥, 고명희냉면, 육연회담을 만드는 한식 프랜차이즈 기업입니다. 하나의 주방에서 여러 브랜드 매출을 만드는 구조를 설계합니다." />
@@ -76,6 +98,13 @@ ul{list-style:none}
 .hd .cta{font-family:var(--ff-h);font-weight:700;font-size:16px;padding:10px 22px;border-radius:999px;background:var(--p-hi);color:#fff;white-space:nowrap;transition:background .2s}
 .hd .cta:hover{background:#8d2fc6}
 .hd.on{background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+/* 어두운 화면을 강제로 입히는 브라우저에서도 상단 바를 흰색으로 유지 (캔버스는 색이 바뀌지 않음) */
+.hd-bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity .3s;pointer-events:none}
+.hd.on .hd-bg{opacity:1}
+@media (min-width:1101px){
+  html:not(.sdk) .hd-bg{display:none}
+  html.sdk .hd.on nav a{filter:invert(1)}
+}
 .hd.on nav a{color:#111}
 .hd.on .logo .w{opacity:0}.hd.on .logo .c{opacity:1}
 .burger{display:none;width:44px;height:44px;margin-left:auto;position:relative}
@@ -544,6 +573,7 @@ ul{list-style:none}
 
 <!-- ================= 헤더 ================= -->
 <header class="hd" id="hd">
+  <canvas class="hd-bg" id="hd-bg" width="16" height="16" aria-hidden="true"></canvas>
   <div class="in">
     <a href="#main" class="logo" aria-label="보통의가치 홈"><img class="w" src="../images/logo-white.png" alt="보통의가치" /><img class="c" src="../images/logo.png" alt="" /></a>
     <nav aria-label="주요 메뉴">
@@ -941,6 +971,8 @@ const FORM_ENDPOINT = '';
     qbar.classList.toggle('show', y > innerHeight * .35 && !formOn);
   };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+  const hdBg = () => { try { const g = $('#hd-bg').getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 16, 16); } catch (e) {} };
+  hdBg(); addEventListener('pageshow', hdBg); document.addEventListener('visibilitychange', () => { if (!document.hidden) hdBg(); });
   $('#burger').addEventListener('click', () => { drawer.classList.toggle('open'); onScroll(); });
   $$('#drawer a').forEach(a => a.addEventListener('click', () => { drawer.classList.remove('open'); onScroll(); }));
 
