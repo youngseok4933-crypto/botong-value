@@ -105,6 +105,9 @@ ul{list-style:none}
   html:not(.sdk) .hd-bg{display:none}
   html.sdk .hd.on nav a{filter:invert(1)}
 }
+/* 같은 브라우저에서 금색 그라디언트 글자가 어두운 갈색으로 바뀌므로, 감지되면 단색 금색 글자로 바꾼다 */
+html.sdk .gold,html.sdk .pbig span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#ffe27a}
+html.sdk .pbig.neg span{color:#ff8a8a}
 .hd.on nav a{color:#111}
 .hd.on .logo .w{opacity:0}.hd.on .logo .c{opacity:1}
 .burger{display:none;width:44px;height:44px;margin-left:auto;position:relative}
