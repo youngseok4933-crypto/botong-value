@@ -1296,13 +1296,12 @@ const SIDE_BRANDS = {
 /* 단위: 만 원 / 비율: 매출 대비 % . 로열티는 월 매출 3천만원 이상일 때 정액 월 20만원 */
 const PROFIT_MODES = {
   solo: { S: { l: '월매출 (전체)', min: 1000, max: 10000, step: 100, v: 5000, minL: '1,000만 원', maxL: '1억 원' },
-    subs: [{ k: 'food', l: '식재료·포장', min: 15, max: 45, v: 32 }, { k: 'labor', l: '직원 인건비', min: 0, max: 25, v: 7 }, { k: 'deliv', l: '배달수수료', min: 0, max: 50, v: 40 }, { k: 'etc', l: '기타', v: 1.5, lock: 1 }],
-    rent: { k: 'rent', l: '임대료 (월)', min: 0, max: 500, step: 10, v: 100 },
-    fix: { k: 'fixed', l: '고정비 (월)', min: 0, max: 500, step: 10, v: 110 },
+    subs: [{ k: 'food', l: '식재료·포장', min: 15, max: 45, v: 32 }, { k: 'labor', l: '직원 인건비', min: 0, max: 25, v: 7 }, { k: 'deliv', l: '배달수수료', min: 0, max: 50, v: 40 }],
+    rent: { k: 'rent', l: '임대료 (월)', min: 0, max: 500, step: 10, v: 100 }, etc: 1.5,
     pl: '월 예상 이익 · 점주 노동비 반영 전', ml: '이익률', tl: '월 총비용', invL: '신규 투자비', inv: '3,500만 원' },
   shop: { S: { l: '추가 월매출 (샵인샵 브랜드)', min: 500, max: 5000, step: 100, v: 3000, minL: '500만 원', maxL: '5,000만 원' },
-    subs: [{ k: 'food', l: '식재료·포장', min: 15, max: 45, v: 32 }, { k: 'labor', l: '추가 인건비', min: 0, max: 20, v: 5 }, { k: 'deliv', l: '배달수수료', min: 0, max: 50, v: 40 }, { k: 'etc', l: '기타', v: 1, lock: 1 }],
-    fix: { k: 'fixed', l: '추가 임대료·잡비 (월)', min: 0, max: 300, step: 10, v: 0 },
+    subs: [{ k: 'food', l: '식재료·포장', min: 15, max: 45, v: 32 }, { k: 'labor', l: '추가 인건비', min: 0, max: 20, v: 5 }, { k: 'deliv', l: '배달수수료', min: 0, max: 50, v: 40 }],
+    rent: { k: 'rent', l: '추가 임대료·잡비 (월)', min: 0, max: 300, step: 10, v: 0 }, etc: 1,
     pl: '추가 현금 수익 · 월', ml: '추가 매출 대비', tl: '월 총비용', invL: '추가 투자비', inv: '300만 원' },
 };
 (() => {
@@ -1311,17 +1310,18 @@ const PROFIT_MODES = {
   const ROY = { amount: 20, threshold: 3000 };
   const COL = { food: '#d9b8f5', labor: '#b98ad9', deliv: '#8f5fb3', etc: '#efe0fb', rent: '#7d4ba3', fixed: '#a274c4', roy: '#c9a6e6', pr: '#ffc93c' };
   const NAMES = { food: '식재료·포장', labor: '인건비', deliv: '배달수수료', etc: '기타', rent: '임대료', fixed: '고정비', roy: '로열티', pr: '이익' };
-  const AMT = { S: 1, rent: 1, fixed: 1 };
+  const AMT = { S: 1, rent: 1, roy: 1 };
   const won = n => Math.round(n).toLocaleString('ko-KR');
   let mode = 'solo', vals = {}, shownProfit = 0, raf = 0;
   const pct = el => { const p = (el.value - el.min) / (el.max - el.min) * 100; el.style.setProperty('--v', p + '%'); };
   const r1 = v => Math.round(v * 10) / 10;
   /* 비율 항목은 "32% · 1,600만 원", 금액 항목은 "100만 원 · 2%"처럼 둘 다 보여 준다 */
-  const fmtV = (k, v) => k === 'S' ? won(v) + '만 원' : AMT[k] ? `${won(v)}만 원<em> · ${r1(v / vals.S * 100)}%</em>` : `${r1(v)}%<em> · ${won(vals.S * v / 100)}만 원</em>`;
+  const fmtV = (k, v) => k === 'S' ? won(v) + '만 원' : k === 'roy' && !v ? '0만 원<em> · 3천만 원 미만</em>' : AMT[k] ? `${won(v)}만 원<em> · ${r1(v / vals.S * 100)}%</em>` : `${r1(v)}%<em> · ${won(vals.S * v / 100)}만 원</em>`;
   const slider = (k, o, big) => o.lock ? `<div class="psl lock"><label><span>${o.l}<small>고정</small></span><output data-o="${k}"></output></label><div class="lockbar"></div></div>` : `<div class="${big ? 'pmain' : 'psl'}"><label for="pi-${k}"><span>${o.l}</span><output data-o="${k}"></output></label><input class="rg${big ? ' big' : ''}" type="range" id="pi-${k}" data-k="${k}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${vals[k]}">${big ? `<div class="prange"><span>${o.minL}</span><span>${o.maxL}</span></div>` : ''}</div>`;
   const build = () => {
-    const M = PROFIT_MODES[mode]; vals = { S: M.S.v, fixed: M.fix.v }; if (M.rent) vals.rent = M.rent.v; M.subs.forEach(s => vals[s.k] = s.v);
-    box.innerHTML = slider('S', M.S, true) + `<p class="psubs-h">세부 비율<small>매출 대비 · 막대를 움직여 조정</small></p><div class="psubs">${M.subs.map(s => slider(s.k, s)).join('')}${M.rent ? slider('rent', M.rent) : ''}${slider('fixed', M.fix)}</div>
+    const M = PROFIT_MODES[mode]; vals = { S: M.S.v, rent: M.rent.v, etc: M.etc, roy: 0 }; M.subs.forEach(s => vals[s.k] = s.v);
+    /* 순서: 식재료 · 인건비 / 배달수수료 · 임대료 / 기타(고정) · 로열티(고정) */
+    box.innerHTML = slider('S', M.S, true) + `<p class="psubs-h">세부 비율<small>매출 대비 · 막대를 움직여 조정</small></p><div class="psubs">${M.subs.map(s => slider(s.k, s)).join('')}${slider('rent', M.rent)}${slider('etc', { l: '기타', lock: 1 })}${slider('roy', { l: '로열티 (월)', lock: 1 })}</div>
       <div class="proy"><div><b>로열티 정액 월 20만원</b><small>월 매출 3천만원 이상 시 지급 · 가맹비 면제</small></div><span class="st" id="p-roy">미적용</span></div>
       <button class="preset" type="button" id="p-reset">기본값으로 되돌리기</button>`;
     $('#p-pl').textContent = M.pl; $('#p-ml').textContent = M.ml; $('#p-tl').textContent = M.tl; $('#p-invl').textContent = M.invL; $('#p-inv').textContent = M.inv;
@@ -1331,12 +1331,9 @@ const PROFIT_MODES = {
   };
   const update = instant => {
     const S = vals.S;
+    const roy = S >= ROY.threshold ? ROY.amount : 0; vals.roy = roy;
     box.querySelectorAll('output[data-o]').forEach(o => o.innerHTML = fmtV(o.dataset.o, vals[o.dataset.o]));
-    const roy = S >= ROY.threshold ? ROY.amount : 0;
-    const share = { food: vals.food || 0, labor: vals.labor || 0, deliv: vals.deliv || 0 };
-    if (vals.etc != null) share.etc = vals.etc;
-    if (vals.rent != null) share.rent = vals.rent / S * 100;
-    share.fixed = vals.fixed / S * 100; share.roy = roy / S * 100;
+    const share = { food: vals.food || 0, labor: vals.labor || 0, deliv: vals.deliv || 0, rent: vals.rent / S * 100, etc: vals.etc, roy: roy / S * 100 };
     const costPct = Object.values(share).reduce((a, b) => a + b, 0);
     const total = S * costPct / 100, profit = S - total, rate = profit / S * 100;
     share.pr = Math.max(0, rate);
