@@ -428,6 +428,8 @@ html.sdk .pbig.neg span{color:#ff8a8a}
 .fcards>div:nth-child(n+3){border-top:1px solid #111}
 .fcards .ph{min-height:0;aspect-ratio:2/1;padding:0;margin-bottom:clamp(18px,2.2vw,30px);border:1px solid #e8e4ec;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(40,0,60,.1)}
 .fcards .ph img{width:100%;height:100%;object-fit:contain;border:0;border-radius:0;box-shadow:none}
+.lab .lab-vid{width:clamp(230px,24vw,330px);margin:clamp(26px,3vw,40px) auto clamp(40px,5vw,72px);border-radius:28px;overflow:hidden;background:#12061c;box-shadow:0 24px 60px rgba(86,0,122,.22),0 0 0 6px #fff;aspect-ratio:9/16}
+.lab .lab-vid video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
 .lab .more{margin-top:clamp(34px,4vw,56px);text-align:center}
 .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--ff-h);font-weight:700;font-size:clamp(16px,1.6vw,21px);letter-spacing:-.03em;padding:14px 34px;border-radius:999px;background:var(--p);color:#fff;transition:transform .2s,background .2s}
 .btn:hover{background:var(--p-hi);transform:translateY(-2px)}
@@ -926,6 +928,9 @@ html.sdk .pbig.neg span{color:#ff8a8a}
       <p class="kicker rv">보통의가치가 직접 만든 매장 통합운영 프로그램</p>
       <h2 class="title rv d1">운영 자동화 · 보가LAB 제공</h2>
     </div>
+    <div class="lab-vid rv d2">
+      <video id="lab-video" src="../media/bogalab-promo.mp4" poster="../images/bogalab-promo-poster.jpg" muted loop playsinline preload="metadata" aria-label="보가LAB 소개 영상"></video>
+    </div>
     <div class="feat">
       <div class="row ex rv">
         <div class="tx">
@@ -1181,6 +1186,18 @@ const SIDE_BRANDS = {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .14 });
   $$('.rv, .pop, #ring, #ctable').forEach(el => io.observe(el));
   $$('#ctable tbody tr').forEach((tr, i) => tr.style.transitionDelay = (.1 + i * .07) + 's');
+
+  /* 보가LAB 소개 영상: 화면에 보일 때만 재생 */
+  const labV = document.getElementById('lab-video');
+  if (labV) {
+    const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if (calm) labV.controls = true;
+    else {
+      let userPaused = false;
+      labV.addEventListener('click', () => { if (labV.paused) { userPaused = false; labV.play().catch(() => {}); } else { userPaused = true; labV.pause(); } });
+      new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (!userPaused) labV.play().catch(() => {}); } else labV.pause(); }), { threshold: .3 }).observe(labV);
+    }
+  }
 
   /* 숫자 카운트업 */
   const cio = new IntersectionObserver(es => es.forEach(e => {
