@@ -350,7 +350,11 @@ html.sdk .pbig.neg span{color:#ff8a8a}
 .pmain output{font-family:var(--ff-h);font-weight:800;font-size:clamp(24px,2.8vw,38px);color:var(--p);letter-spacing:-.04em}
 .psl label{font-size:15px}
 .psl label small{font-weight:500;color:#999;font-size:12px;margin-left:6px}
-.psl output{color:var(--p);font-weight:800}
+.psl output{color:var(--p);font-weight:800;white-space:nowrap}
+.psl output em,.pmain output em{font-style:normal;font-weight:600;color:#9a86a8;font-size:.86em}
+.psl.lock .lockbar{height:6px;margin:12px 0 6px;border-radius:99px;background:repeating-linear-gradient(90deg,#e7def0 0 6px,transparent 6px 10px)}
+.plegend b em{font-style:normal;font-weight:500;opacity:.7;font-size:.88em;margin-left:6px}
+.pfine{max-width:1000px;margin:16px auto 0;font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.5);text-align:center;word-break:keep-all}
 .rg{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;background:linear-gradient(90deg,#56007a var(--v,50%),#e7e0ee var(--v,50%));margin:14px 0 4px;outline:none}
 .rg::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid #56007a;box-shadow:0 3px 8px rgba(0,0,0,.25);cursor:pointer}
 .rg::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:6px solid #56007a;cursor:pointer}
@@ -376,6 +380,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
 .dhole small{font-size:13px;opacity:.8}.dhole b{font-family:var(--ff-h);font-weight:800;font-size:clamp(22px,2.4vw,30px)}
 .plegend{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;text-align:left;font-size:13.5px}
 .plegend li{display:flex;justify-content:space-between;gap:8px}
+.plegend li span,.plegend li b{white-space:nowrap}
 .plegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
 .plegend li.pr{font-weight:800;color:#ffd35a}
 .ptotal{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -637,6 +642,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
   .vs .they .sum b{font-size:1.12em;white-space:nowrap}
   .vs .we .sum b{font-size:2.1em}.vs .we .sum b.rng{font-size:1.55em}
   .psubs{grid-template-columns:1fr}
+.plegend{grid-template-columns:1fr;max-width:300px;margin-inline:auto}
   .ov{grid-template-columns:1fr}
   .ctable{font-size:13.5px}
   .cform{grid-template-columns:1fr}
@@ -878,6 +884,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
         <div class="ptotal"><div><span id="p-tl">월 총비용</span><b id="p-total">0만 원</b></div><div><span id="p-invl">신규 투자비</span><b id="p-inv">3,500만 원</b></div></div>
       </div>
     </div>
+    <p class="pfine rv">본 계산기는 입력값에 따른 단순 계산 결과이며, 본사가 특정 매출이나 수익을 예상·보장하는 자료가 아닙니다. 기본값은 이해를 돕기 위한 예시 가정값으로, 특정 매장의 실적이 아닙니다. 실제 매출과 이익은 상권·입지·운영 방식·배달앱 정책에 따라 달라집니다. 점주 본인 인건비, 부가세, 소득세, 대출이자, 감가상각은 포함하지 않았습니다.</p>
   </div>
 </section>
 
@@ -1137,7 +1144,7 @@ const SIDE_BRANDS = {
   /* 브랜드 시계 */
   const clkBox = $('#clk');
   if (clkBox) {
-    const CK = [['아침', '완승해장국', '#2b2b2b'], ['점심', '혜자국밥', '#E05E25'], ['오후', '고명희냉면', '#2f6fbf'], ['저녁', '주먹아구찜', '#E61A78'], ['야식', SD.name, SD.color]];
+    const CK = [['아침', '완승해장국', '#2b2b2b'], ['점심~오후', '혜자국밥', '#E05E25'], ['점심~오후', '고명희냉면', '#2f6fbf'], ['저녁', '주먹아구찜', '#E61A78'], ['야식', SD.name, SD.color]];
     const svg = $('.clk', clkBox), C = 160, f1 = n => n.toFixed(1);
     const pt = (r, deg) => { const a = deg * Math.PI / 180; return [C + r * Math.sin(a), C - r * Math.cos(a)]; };
     let s = '';
@@ -1145,13 +1152,16 @@ const SIDE_BRANDS = {
     CK.forEach((c, i) => { const [ax, ay] = pt(140, i * 72), [bx, by] = pt(140, i * 72 + 72), [cx, cy] = pt(64, i * 72 + 72), [dx, dy] = pt(64, i * 72);
       s += `<path class="seg" data-i="${i}" d="M${f1(ax)} ${f1(ay)} A140 140 0 0 1 ${f1(bx)} ${f1(by)} L${f1(cx)} ${f1(cy)} A64 64 0 0 0 ${f1(dx)} ${f1(dy)}Z" fill="${c[2]}"/>`; });
     CK.forEach((c, i) => { const [tx, ty] = pt(102, i * 72 + 36); s += `<text class="sl" x="${f1(tx)}" y="${f1(ty + 4.5)}" text-anchor="middle">${c[1]}</text>`; });
-    CK.forEach((c, i) => { const [tx, ty] = pt(158, i * 72 + 36), anc = Math.abs(tx - C) < 8 ? 'middle' : tx > C ? 'start' : 'end'; s += `<text class="tl" data-i="${i}" x="${f1(tx + (anc === 'start' ? 2 : anc === 'end' ? -2 : 0))}" y="${f1(ty + (anc === 'middle' ? 12 : 5))}" text-anchor="${anc}">${c[0]}</text>`; });
+    /* 같은 시간대 이름이 이어지면(점심~오후) 바깥 글자는 하나로 묶어 두 칸 사이에 둔다 */
+    const TG = []; CK.forEach((c, i) => { const g = TG[TG.length - 1]; if (g && g.t === c[0]) g.is.push(i); else TG.push({ t: c[0], is: [i] }); });
+    TG.forEach(g => { const mid = (g.is[0] + g.is[g.is.length - 1]) / 2, [tx, ty] = pt(158, mid * 72 + 36), anc = Math.abs(tx - C) < 8 ? 'middle' : tx > C ? 'start' : 'end'; s += `<text class="tl" data-is="${g.is.join(',')}" x="${f1(tx + (anc === 'start' ? 2 : anc === 'end' ? -2 : 0))}" y="${f1(ty + (anc === 'middle' ? 12 : 5))}" text-anchor="${anc}">${g.t}</text>`; });
     s += `<circle cx="160" cy="160" r="62" fill="#fff"/><g class="hand"><line x1="160" y1="160" x2="160" y2="108" stroke="#56007a" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="160" r="8" fill="#56007a"/></g>`;
     svg.innerHTML = s;
     const stage = $('.stage', clkBox), sky = $('.sky', clkBox), hand = $('.hand', svg), ct = $('.clkt', clkBox), cn = $('.clkn', clkBox);
     let ck = 0, turn = 0;
     const tick = () => {
-      $$('.seg, .tl', svg).forEach(g => g.classList.toggle('on', +g.dataset.i === ck));
+      $$('.seg', svg).forEach(g => g.classList.toggle('on', +g.dataset.i === ck));
+      $$('.tl', svg).forEach(g => g.classList.toggle('on', g.dataset.is.split(',').includes(String(ck))));
       hand.style.transform = `rotate(${turn * 360 + ck * 72 + 36}deg)`;
       const W = stage.clientWidth, Hh = stage.clientHeight, S = sky.offsetWidth, th = Math.PI * (1 - ck / 4), rx = W / 2 - S / 2, ry = Hh * .47 - 4;
       if (ck === 0) sky.style.transition = 'none';
@@ -1285,12 +1295,13 @@ const SIDE_BRANDS = {
 /* =================== 수익 시뮬레이션 =================== */
 /* 단위: 만 원 / 비율: 매출 대비 % . 로열티는 월 매출 3천만원 이상일 때 정액 월 20만원 */
 const PROFIT_MODES = {
-  solo: { S: { l: '월매출 (전체)', min: 1000, max: 10000, step: 100, v: 4000, minL: '1,000만 원', maxL: '1억 원' },
-    subs: [{ k: 'food', l: '식재료·포장', min: 15, max: 45, v: 30 }, { k: 'labor', l: '직원 인건비', min: 0, max: 25, v: 0, tier: 1 }, { k: 'deliv', l: '배달수수료', min: 0, max: 50, v: 40 }, { k: 'etc', l: '기타', min: 0, max: 10, step: .5, v: 1.5 }],
+  solo: { S: { l: '월매출 (전체)', min: 1000, max: 10000, step: 100, v: 5000, minL: '1,000만 원', maxL: '1억 원' },
+    subs: [{ k: 'food', l: '식재료·포장', min: 15, max: 45, v: 32 }, { k: 'labor', l: '직원 인건비', min: 0, max: 25, v: 7 }, { k: 'deliv', l: '배달수수료', min: 0, max: 50, v: 40 }, { k: 'etc', l: '기타', v: 1.5, lock: 1 }],
+    rent: { k: 'rent', l: '임대료 (월)', min: 0, max: 500, step: 10, v: 100 },
     fix: { k: 'fixed', l: '고정비 (월)', min: 0, max: 500, step: 10, v: 110 },
     pl: '월 예상 이익 · 점주 노동비 반영 전', ml: '이익률', tl: '월 총비용', invL: '신규 투자비', inv: '3,500만 원' },
-  shop: { S: { l: '추가 월매출 (샵인샵 브랜드)', min: 500, max: 5000, step: 100, v: 2000, minL: '500만 원', maxL: '5,000만 원' },
-    subs: [{ k: 'food', l: '식재료·포장', min: 15, max: 45, v: 30 }, { k: 'labor', l: '추가 인건비', min: 0, max: 20, v: 3 }, { k: 'deliv', l: '배달수수료', min: 0, max: 50, v: 40 }],
+  shop: { S: { l: '추가 월매출 (샵인샵 브랜드)', min: 500, max: 5000, step: 100, v: 3000, minL: '500만 원', maxL: '5,000만 원' },
+    subs: [{ k: 'food', l: '식재료·포장', min: 15, max: 45, v: 32 }, { k: 'labor', l: '추가 인건비', min: 0, max: 20, v: 5 }, { k: 'deliv', l: '배달수수료', min: 0, max: 50, v: 40 }, { k: 'etc', l: '기타', v: 1, lock: 1 }],
     fix: { k: 'fixed', l: '추가 임대료·잡비 (월)', min: 0, max: 300, step: 10, v: 0 },
     pl: '추가 현금 수익 · 월', ml: '추가 매출 대비', tl: '월 총비용', invL: '추가 투자비', inv: '300만 원' },
 };
@@ -1298,31 +1309,33 @@ const PROFIT_MODES = {
   const $ = s => document.querySelector(s);
   const box = $('#p-in'); if (!box) return;
   const ROY = { amount: 20, threshold: 3000 };
-  const laborAt = S => S <= 4000 ? 0 : S < 6000 ? 8 : S < 8000 ? 9 : 10;
-  const COL = { food: '#d9b8f5', labor: '#b98ad9', deliv: '#8f5fb3', etc: '#efe0fb', fixed: '#a274c4', roy: '#c9a6e6', pr: '#ffc93c' };
-  const NAMES = { food: '식재료·포장', labor: '인건비', deliv: '배달수수료', etc: '기타', fixed: '고정비', roy: '로열티', pr: '이익' };
+  const COL = { food: '#d9b8f5', labor: '#b98ad9', deliv: '#8f5fb3', etc: '#efe0fb', rent: '#7d4ba3', fixed: '#a274c4', roy: '#c9a6e6', pr: '#ffc93c' };
+  const NAMES = { food: '식재료·포장', labor: '인건비', deliv: '배달수수료', etc: '기타', rent: '임대료', fixed: '고정비', roy: '로열티', pr: '이익' };
+  const AMT = { S: 1, rent: 1, fixed: 1 };
   const won = n => Math.round(n).toLocaleString('ko-KR');
   let mode = 'solo', vals = {}, shownProfit = 0, raf = 0;
   const pct = el => { const p = (el.value - el.min) / (el.max - el.min) * 100; el.style.setProperty('--v', p + '%'); };
-  const fmtV = (k, v) => k === 'S' || k === 'fixed' ? won(v) + '만 원' : (Math.round(v * 10) / 10) + '%';
-  const slider = (k, o, big) => `<div class="${big ? 'pmain' : 'psl'}"><label for="pi-${k}"><span>${o.l}${o.tier ? '<small>매출 구간별 자동</small>' : ''}</span><output data-o="${k}"></output></label><input class="rg${big ? ' big' : ''}" type="range" id="pi-${k}" data-k="${k}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${vals[k]}">${big ? `<div class="prange"><span>${o.minL}</span><span>${o.maxL}</span></div>` : ''}</div>`;
+  const r1 = v => Math.round(v * 10) / 10;
+  /* 비율 항목은 "32% · 1,600만 원", 금액 항목은 "100만 원 · 2%"처럼 둘 다 보여 준다 */
+  const fmtV = (k, v) => k === 'S' ? won(v) + '만 원' : AMT[k] ? `${won(v)}만 원<em> · ${r1(v / vals.S * 100)}%</em>` : `${r1(v)}%<em> · ${won(vals.S * v / 100)}만 원</em>`;
+  const slider = (k, o, big) => o.lock ? `<div class="psl lock"><label><span>${o.l}<small>고정</small></span><output data-o="${k}"></output></label><div class="lockbar"></div></div>` : `<div class="${big ? 'pmain' : 'psl'}"><label for="pi-${k}"><span>${o.l}</span><output data-o="${k}"></output></label><input class="rg${big ? ' big' : ''}" type="range" id="pi-${k}" data-k="${k}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${vals[k]}">${big ? `<div class="prange"><span>${o.minL}</span><span>${o.maxL}</span></div>` : ''}</div>`;
   const build = () => {
-    const M = PROFIT_MODES[mode]; vals = { S: M.S.v, fixed: M.fix.v }; M.subs.forEach(s => vals[s.k] = s.v);
-    if (mode === 'solo') vals.labor = laborAt(vals.S);
-    box.innerHTML = slider('S', M.S, true) + `<p class="psubs-h">세부 비율<small>매출 대비 · 막대를 움직여 조정</small></p><div class="psubs">${M.subs.map(s => slider(s.k, s)).join('')}${slider('fixed', M.fix)}</div>
+    const M = PROFIT_MODES[mode]; vals = { S: M.S.v, fixed: M.fix.v }; if (M.rent) vals.rent = M.rent.v; M.subs.forEach(s => vals[s.k] = s.v);
+    box.innerHTML = slider('S', M.S, true) + `<p class="psubs-h">세부 비율<small>매출 대비 · 막대를 움직여 조정</small></p><div class="psubs">${M.subs.map(s => slider(s.k, s)).join('')}${M.rent ? slider('rent', M.rent) : ''}${slider('fixed', M.fix)}</div>
       <div class="proy"><div><b>로열티 정액 월 20만원</b><small>월 매출 3천만원 이상 시 지급 · 가맹비 면제</small></div><span class="st" id="p-roy">미적용</span></div>
       <button class="preset" type="button" id="p-reset">기본값으로 되돌리기</button>`;
     $('#p-pl').textContent = M.pl; $('#p-ml').textContent = M.ml; $('#p-tl').textContent = M.tl; $('#p-invl').textContent = M.invL; $('#p-inv').textContent = M.inv;
-    box.querySelectorAll('input.rg').forEach(el => { pct(el); el.addEventListener('input', () => { vals[el.dataset.k] = +el.value; if (el.dataset.k === 'S' && mode === 'solo') { vals.labor = laborAt(vals.S); const L = box.querySelector('[data-k="labor"]'); L.value = vals.labor; pct(L); } pct(el); update(); }); });
+    box.querySelectorAll('input.rg').forEach(el => { pct(el); el.addEventListener('input', () => { vals[el.dataset.k] = +el.value; pct(el); update(); }); });
     $('#p-reset').addEventListener('click', () => { build(); });
     update(true);
   };
   const update = instant => {
     const S = vals.S;
-    box.querySelectorAll('output[data-o]').forEach(o => o.textContent = fmtV(o.dataset.o, vals[o.dataset.o]));
+    box.querySelectorAll('output[data-o]').forEach(o => o.innerHTML = fmtV(o.dataset.o, vals[o.dataset.o]));
     const roy = S >= ROY.threshold ? ROY.amount : 0;
     const share = { food: vals.food || 0, labor: vals.labor || 0, deliv: vals.deliv || 0 };
-    if (mode === 'solo') share.etc = vals.etc || 0;
+    if (vals.etc != null) share.etc = vals.etc;
+    if (vals.rent != null) share.rent = vals.rent / S * 100;
     share.fixed = vals.fixed / S * 100; share.roy = roy / S * 100;
     const costPct = Object.values(share).reduce((a, b) => a + b, 0);
     const total = S * costPct / 100, profit = S - total, rate = profit / S * 100;
@@ -1332,7 +1345,7 @@ const PROFIT_MODES = {
     if (acc < 100) stops.push(`#3a0054 ${acc}% 100%`);
     $('#p-donut').style.background = `conic-gradient(${stops.join(',')})`;
     $('#p-dr').textContent = (Math.round(rate * 10) / 10) + '%';
-    $('#p-legend').innerHTML = Object.keys(share).map(k => `<li class="${k === 'pr' ? 'pr' : ''}"><span><i style="background:${COL[k]}"></i>${NAMES[k]}</span><b>${(Math.round((k === 'pr' ? rate : share[k]) * 10) / 10).toFixed(1)}%</b></li>`).join('');
+    $('#p-legend').innerHTML = Object.keys(share).map(k => `<li class="${k === 'pr' ? 'pr' : ''}"><span><i style="background:${COL[k]}"></i>${NAMES[k]}</span><b>${(Math.round((k === 'pr' ? rate : share[k]) * 10) / 10).toFixed(1)}%<em>${won(S * (k === 'pr' ? rate : share[k]) / 100)}만</em></b></li>`).join('');
     $('#p-rate').textContent = (Math.round(rate * 10) / 10).toFixed(1);
     $('#p-total').textContent = won(total) + '만 원';
     const st = $('#p-roy'); st.textContent = roy ? '적용 중' : '미적용'; st.classList.toggle('on', !!roy);
