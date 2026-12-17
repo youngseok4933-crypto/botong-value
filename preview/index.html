@@ -287,6 +287,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
 .bpanel .logo{height:clamp(40px,5vw,66px);width:auto;margin:0 auto}
 .bpanel .logo.tall{height:clamp(56px,7vw,92px)}
 .bpanel .logo.mid{height:clamp(46px,5.6vw,78px)}
+.bpanel .logo.oval{height:clamp(76px,9vw,124px)}
 .bpanel .bq{margin-top:clamp(16px,2vw,26px);min-height:1.3em;font-family:var(--ff-h);font-weight:700;font-size:clamp(21px,3vw,44px);letter-spacing:-.05em;line-height:1.3}
 .bpanel .bq i{display:inline-block;width:.08em;height:1em;margin-left:.08em;background:#fff;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -781,7 +782,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
         <span class="x">+</span>
         <div class="b pop" style="transition-delay:.1s"><img src="../images/logo-c-wanseung-v2.jpg" alt="완승해장국" /></div>
         <span class="x">+</span>
-        <div class="b pop" style="transition-delay:.2s"><img src="../images/logo-c-yuktang.jpg" alt="육회탕쾌" /></div>
+        <div class="b pop" style="transition-delay:.2s"><img data-side="circle" src="../images/logo-c-yukyeon.jpg" alt="육연회담" /></div>
         <span class="x br">+</span>
         <div class="b z pop" style="transition-delay:.3s"><img src="../images/logo-c-jumeok.jpg" alt="주먹아구찜" /></div>
         <span class="x">+</span>
@@ -811,7 +812,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
       <div class="clkwrap rv" id="clk">
         <div class="stage">
           <div class="sky" aria-hidden="true"><svg class="sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9" fill="#f2b705"/><g stroke="#f2b705" stroke-width="3.5" stroke-linecap="round"><line x1="24" y1="4" x2="24" y2="9"/><line x1="24" y1="39" x2="24" y2="44"/><line x1="4" y1="24" x2="9" y2="24"/><line x1="39" y1="24" x2="44" y2="24"/><line x1="10" y1="10" x2="13.5" y2="13.5"/><line x1="34.5" y1="34.5" x2="38" y2="38"/><line x1="10" y1="38" x2="13.5" y2="34.5"/><line x1="34.5" y1="13.5" x2="38" y2="10"/></g></svg><svg class="moon" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 30A15 15 0 0 1 30 6z" fill="#3b4cc0"/></svg></div>
-          <svg class="clk" viewBox="-50 -30 420 380" role="img" aria-label="브랜드 시계: 아침 완승해장국, 점심 혜자국밥, 오후 고명희냉면, 저녁 주먹아구찜, 야식 육회탕쾌"></svg>
+          <svg class="clk" data-side="text" viewBox="-50 -30 420 380" role="img" aria-label="브랜드 시계: 아침 완승해장국, 점심 혜자국밥, 오후 고명희냉면, 저녁 주먹아구찜, 야식 육연회담"></svg>
         </div>
         <p class="clkcap"><b class="clkt">아침</b>엔 <b class="clkn">완승해장국</b></p>
       </div>
@@ -827,7 +828,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
     <div class="btabs rv d1" id="btabs" role="tablist">
       <button class="on" data-k="hyeja" role="tab"><img src="../images/logo-c-hyeja.jpg" alt="" /><div><b>혜자국밥</b><span>한 국자 더 담는 마음으로,<br />혜자스럽게</span></div></button>
       <button data-k="wanseung" role="tab"><img src="../images/logo-c-wanseung-v2.jpg" alt="" /><div><b>완승해장국</b><span>진-한 한그릇,<br />오늘도 완승!</span></div></button>
-      <button data-k="yuktang" role="tab"><img src="../images/logo-c-yuktang.jpg" alt="" /><div><b>육회탕쾌</b><span>육회 · 연어 · 비빔밥에<br />탕까지! 통쾌한 한상</span></div></button>
+      <button data-k="yuktang" role="tab"><img class="wh" data-side="circle" src="../images/logo-c-yukyeon.jpg" alt="" /><div><b data-side="name">육연회담</b><span data-side="tab">육회 · 연어 · 초밥,<br />신선함을 한 상에</span></div></button>
       <button data-k="jumeok" role="tab"><img src="../images/logo-c-jumeok.jpg" alt="" /><div><b>주먹아구찜</b><span>아구찜 한 주먹,<br />한웅큼 퍼 드리겠습니다!</span></div></button>
       <button data-k="gomyeong" role="tab"><img class="wh" src="../images/logo-c-gomyeong.jpg" alt="" /><div><b>고명희냉면</b><span>30년의 노하우,<br />한그릇의 냉면에 담다</span></div></button>
     </div>
@@ -835,7 +836,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
   </div>
   <div class="mroll" id="mroll"><div class="tr" id="mtr"></div></div>
 </section>
-<div class="mq light" aria-hidden="true"><div class="tr" data-mq="혜자국밥|완승해장국|육회탕쾌|주먹아구찜|고명희냉면"></div></div>
+<div class="mq light" aria-hidden="true"><div class="tr" data-side="text" data-mq="혜자국밥|완승해장국|육연회담|주먹아구찜|고명희냉면"></div></div>
 
 <!-- ================= 수익 구조 ================= -->
 <section class="struct" id="structure">
@@ -1029,7 +1030,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
     <div class="in">
       <div><img src="../images/logo-white.png" alt="보통의가치" /><p class="tag">지극히 평범한 사람들이 만들어 내는 비범의 가치</p></div>
     </div>
-    <div class="copy"><span>보통의가치<i class="fsep"> · </i><br class="mbr" />혜자국밥 · 완승해장국 · 육회탕쾌 · 주먹아구찜 · 고명희냉면</span><span>© 2026 보통의가치. All rights reserved.</span></div>
+    <div class="copy"><span>보통의가치<i class="fsep"> · </i><br class="mbr" />혜자국밥 · 완승해장국 · <span data-side="name">육연회담</span> · 주먹아구찜 · 고명희냉면</span><span>© 2026 보통의가치. All rights reserved.</span></div>
   </div>
 </footer>
 
@@ -1053,10 +1054,31 @@ html.sdk .pbig.neg span{color:#ff8a8a}
 /* ===== 문의 접수 주소: 정해지면 여기만 채우세요. 비어 있으면 화면 안내만 뜨고 실제로 전송되지 않습니다. ===== */
 const FORM_ENDPOINT = '';
 
+/* ===== 육회 브랜드 스위치: 'yukyeon' = 육연회담, 'yuktang' = 육회탕쾌.
+   이 한 단어만 바꾸면 로고(원형·라인업), 이름, 소개 문구, 시계 색, 흐르는 글자, 푸터, 매장 찾기가 전부 바뀝니다. ===== */
+const SIDE_BRAND = 'yukyeon';
+const SIDE_BRANDS = {
+  yukyeon: { name: '육연회담', circle: 'logo-c-yukyeon.jpg', white: 1, word: 'brand-yukyeon-white.png', wordCls: 'oval', color: '#9E1B32',
+    tab: '육회 · 연어 · 초밥,<br />신선함을 한 상에', q: '육회 · 연어 · 초밥, 신선함을 한 상에' },
+  yuktang: { name: '육회탕쾌', circle: 'logo-c-yuktang.jpg', white: 0, word: 'word-yuktang.png', wordCls: 'tall', color: '#E30016',
+    tab: '육회 · 연어 · 비빔밥에<br />탕까지! 통쾌한 한상', q: '육회 · 연어 · 비빔밥에 탕까지, 유쾌통쾌한 한 상' },
+};
+
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 육회 브랜드 스위치 반영 (맨 위 SIDE_BRAND) */
+  const SD = SIDE_BRANDS[SIDE_BRAND] || SIDE_BRANDS.yukyeon;
+  const sideNames = Object.values(SIDE_BRANDS).map(v => v.name);
+  const swapSide = t => sideNames.reduce((s, n) => s.split(n).join(SD.name), t);
+  $$('[data-side]').forEach(el => { const k = el.dataset.side;
+    if (k === 'circle') { el.src = '../images/' + SD.circle; if (el.alt) el.alt = SD.name; if (el.closest('#btabs')) el.classList.toggle('wh', !!SD.white); }
+    else if (k === 'name') el.textContent = SD.name;
+    else if (k === 'tab') el.innerHTML = SD.tab;
+    else ['data-mq', 'aria-label', 'alt'].forEach(a => { if (el.hasAttribute(a)) el.setAttribute(a, swapSide(el.getAttribute(a))); });
+  });
 
   /* 헤더 · 하단 바 */
   const hd = $('#hd'), drawer = $('#drawer'), qbar = $('#qbar'), contact = $('#contact');
@@ -1115,7 +1137,7 @@ const FORM_ENDPOINT = '';
   /* 브랜드 시계 */
   const clkBox = $('#clk');
   if (clkBox) {
-    const CK = [['아침', '완승해장국', '#2b2b2b'], ['점심', '혜자국밥', '#E05E25'], ['오후', '고명희냉면', '#2f6fbf'], ['저녁', '주먹아구찜', '#E61A78'], ['야식', '육회탕쾌', '#E30016']];
+    const CK = [['아침', '완승해장국', '#2b2b2b'], ['점심', '혜자국밥', '#E05E25'], ['오후', '고명희냉면', '#2f6fbf'], ['저녁', '주먹아구찜', '#E61A78'], ['야식', SD.name, SD.color]];
     const svg = $('.clk', clkBox), C = 160, f1 = n => n.toFixed(1);
     const pt = (r, deg) => { const a = deg * Math.PI / 180; return [C + r * Math.sin(a), C - r * Math.cos(a)]; };
     let s = '';
@@ -1155,7 +1177,7 @@ const FORM_ENDPOINT = '';
     wanseung: { name: '완승해장국', logo: 'word-wanseung-v2.png', mid: 1, q: '진-한 한 그릇, 오늘도 완승!',
       pt: ['뜨끈한 국물 한 숟갈에,<br>다시 힘이 납니다', '선지 가득 양선지해장국으로<br>속부터 꽉 채웁니다', '한 그릇 비우면,<br>오늘 하루 이길 준비 끝'],
       menu: [['ws_yangseonji', '양선지해장국'], ['ws_soyang', '소양해장국'], ['ws_jangteo', '장터해장국'], ['ws_sundaehj', '순대해장국'], ['ws_eolsundae', '얼큰순대해장국'], ['ws_dwaeji', '돼지해장국'], ['ws_eoldwaeji', '얼큰돼지해장국'], ['ws_tteokgalbi', '떡갈비'], ['ws_sundae', '순대'], ['ws_mandu', '왕만두'], ['ws_mandufry', '왕만두튀김'], ['ws_donkatsu', '돈까스'], ['ws_jeon', '모둠전'], ['ws_buchu', '부추전'], ['ws_gamja', '감자전'], ['ws_kimchi', '김치전']] },
-    yuktang: { name: '육회탕쾌', logo: 'word-yuktang.png', tall: 1, q: '육회 · 연어 · 비빔밥에 탕까지, 유쾌통쾌한 한 상', pt: null,
+    yuktang: { name: SD.name, logo: SD.word, cls: SD.wordCls, q: SD.q, pt: null,
       menu: [['yt_yukhoe', '육회'], ['yt_salmon', '연어회'], ['yt_yukyeon', '육회 · 연어'], ['yt_bibim2', '육회비빔밥'], ['yt_sushi', '모둠초밥'], ['yt_noodleset', '우동 · 소바']] },
     jumeok: { name: '주먹아구찜', logo: 'word-jumeok-v2.png', q: '아구찜 한 주먹, 한 움큼 퍼 드리겠습니다!', pt: null,
       menu: [['jm_agu', '아구찜'], ['jm_haemul', '해물찜'], ['jm_altang', '알탕'], ['jm_jiri', '아구지리']] },
@@ -1168,7 +1190,7 @@ const FORM_ENDPOINT = '';
     if (reduce) { el.textContent = str; return; }
     el.textContent = ''; let k = 0; typeT = setInterval(() => { k++; el.textContent = str.slice(0, k); if (k >= str.length) clearInterval(typeT); }, 60); };
   const renderB = k => { const b = B[k];
-    panel.innerHTML = `<img class="logo${b.tall ? ' tall' : ''}${b.mid ? ' mid' : ''}" src="${IMG}${b.logo}" alt="${b.name}"><p class="bq" aria-label="${b.q}"><span></span><i></i></p>`
+    panel.innerHTML = `<img class="logo${b.tall ? ' tall' : ''}${b.mid ? ' mid' : ''}${b.cls ? ' ' + b.cls : ''}" src="${IMG}${b.logo}" alt="${b.name}"><p class="bq" aria-label="${b.q}"><span></span><i></i></p>`
       + (b.pt ? `<div class="bstr">${b.pt.map((t, i) => `<div><i>POINT 0${i + 1}</i><p>${t}</p></div>`).join('')}</div>` : '');
     const cards = b.menu.map(m => `<div class="mcard"><div class="ph"><img src="${IMG}m-${m[0]}.jpg?v=2" alt="${m[1]}" loading="lazy"></div><h5>${m[1]}</h5></div>`).join('');
     const rep = Math.max(1, Math.ceil(10 / b.menu.length));
@@ -1187,7 +1209,7 @@ const FORM_ENDPOINT = '';
   /* 매장 찾기 */
   const stList = $('#st-list');
   if (stList) {
-    const SB = { hyeja: ['혜자국밥', 'logo-c-hyeja.jpg'], wanseung: ['완승해장국', 'logo-c-wanseung-v2.jpg'], yuktang: ['육회탕쾌', 'logo-c-yuktang.jpg'], jumeok: ['주먹아구찜', 'logo-c-jumeok.jpg'], gomyeong: ['고명희냉면', 'logo-c-gomyeong.jpg'] };
+    const SB = { hyeja: ['혜자국밥', 'logo-c-hyeja.jpg'], wanseung: ['완승해장국', 'logo-c-wanseung-v2.jpg'], yuktang: [SD.name, SD.circle], jumeok: ['주먹아구찜', 'logo-c-jumeok.jpg'], gomyeong: ['고명희냉면', 'logo-c-gomyeong.jpg'] };
     /* 매장을 추가할 때: n 이름, r 지역 버튼 이름, a 주소, g [위도, 경도], b 운영 브랜드, m 카카오 지도 퍼가기 [timestamp, key] */
     const STORES = [
       { n: '강동본점', r: '서울', a: '서울 강동구 성안로27길 22', g: [37.53955, 127.13498], b: ['hyeja', 'wanseung', 'gomyeong', 'yuktang'], m: ['1797233945736', '6p6id2acujx'] },
