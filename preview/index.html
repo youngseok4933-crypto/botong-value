@@ -1126,12 +1126,13 @@ html.sdk .pbig.neg span{color:#ff8a8a}
 <script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
 
 <script>
-/* ===== 문의 접수 주소: 정해지면 여기만 채우세요. 비어 있으면 화면 안내만 뜨고 실제로 전송되지 않습니다. ===== */
-const FORM_ENDPOINT = '';
+/* ===== 문의 접수 주소: 보가LAB 08 창업문의로 들어갑니다(출처 '보통의가치 홈페이지', 2026-12-17).
+   받는 곳은 보가LAB 서버의 공개 접수 경로(혜자국밥 도메인에 열려 있음, 방문 지표 visit.js와 같은 길). 비우면 화면 안내만 뜨고 실제로 전송되지 않습니다. ===== */
+const FORM_ENDPOINT = 'https://www.xn--3e0b42z3oet8f.com/api/public/franchise-inquiries';
 
 /* ===== 보가LAB AI 채팅상담 주소: 채팅 상담원이 열리면 여기만 채우세요.
    비어 있으면 문의 영역의 채팅 버튼이 '오픈 준비 중'으로 보이고 눌리지 않습니다. ===== */
-const CHAT_URL = '';
+const CHAT_URL = 'https://www.xn--o39a44td9d.com/chat.html';
 if (CHAT_URL) {
   document.querySelectorAll('[data-chat]').forEach(a => { a.href = CHAT_URL; a.target = '_blank'; a.rel = 'noopener'; a.classList.remove('off'); a.removeAttribute('aria-disabled'); a.textContent = a.dataset.chat; });
   document.querySelectorAll('[data-chat-link]').forEach(a => { a.href = CHAT_URL; a.target = '_blank'; a.rel = 'noopener'; });
@@ -1368,14 +1369,26 @@ const SIDE_BRANDS = {
 
   /* 문의 */
   const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2800); };
-  const send = async data => { if (!FORM_ENDPOINT) return true;
-    try { const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); return r.ok; } catch (e) { return false; } };
+  /* 보가LAB 접수 형식으로 바꿔 보냅니다. 다른 도메인이라 사전 확인 요청이 생기지 않게 text/plain 으로 보내고, 서버 안내 문구(연락처 형식 등)는 그대로 보여 줍니다. */
+  const TYPE_MAP = t => /샵인샵|업종변경/.test(t) ? 'shop-in-shop' : /^가맹 문의/.test(t) ? 'new' : 'unsure';
+  const send = async d => { if (!FORM_ENDPOINT) return { ok: true };
+    let sid = ''; try { sid = sessionStorage.getItem('bv_sid') || ''; } catch (e) {}
+    const label = d.type || '하단 창업문의', memo = ('[' + label + '] ' + (d.msg || '')).trim().slice(0, 500);
+    const body = { name: (d.name || '').trim().slice(0, 30), phone: (d.tel || '').replace(/\s/g, ''), region: ((d.area || '').trim() || '미정').slice(0, 40), type: TYPE_MAP(d.type || ''), memo, agree: true };
+    if (/^[a-f0-9]{16,32}$/.test(sid)) body.sid = sid;
+    try { const r = await fetch(FORM_ENDPOINT, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) });
+      if (r.ok) return { ok: true };
+      let msg = ''; try { msg = (await r.json()).error || ''; } catch (e) {}
+      return { ok: false, msg };
+    } catch (e) { return { ok: false, msg: '' }; } };
   const hook = form => form.addEventListener('submit', async e => {
     e.preventDefault(); const f = e.target;
     if (!f.name.value.trim() || !f.tel.value.trim()) return toast('성함과 연락처를 입력해 주세요.');
     if (!f.agree.checked) return toast('개인정보 수집 및 이용에 동의해 주세요.');
     const data = Object.fromEntries(new FormData(f).entries());
-    if (await send(data)) { toast('문의가 접수되었습니다. 곧 연락드릴게요!'); f.reset(); } else toast('전송에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+    const btn = f.querySelector('button[type=submit]'); if (btn.disabled) return; btn.disabled = true;
+    const res = await send(data); btn.disabled = false;
+    if (res.ok) { toast('문의가 접수되었습니다. 곧 연락드릴게요!'); f.reset(); } else toast(res.msg || '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.');
   });
   hook($('#qbar')); hook($('#cform'));
 })();
