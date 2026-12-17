@@ -406,6 +406,10 @@ html.sdk .pbig.neg span{color:#ff8a8a}
 .feat .ph{padding:clamp(14px,2.4vw,36px)}
 .feat .ph img{width:100%;height:auto;border-radius:10px;box-shadow:0 14px 40px rgba(40,0,60,.16);border:1px solid #e8e4ec;transition:transform .8s}
 .feat .row:hover .ph img{transform:scale(1.04)}
+.feat .ph.duo{grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px);place-items:start stretch;align-content:center}
+.feat .ph.duo figure:nth-child(2){margin-top:clamp(24px,3vw,48px)}
+.feat .row:hover .ph.duo img{transform:none}
+.feat .ph video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;box-shadow:0 14px 40px rgba(40,0,60,.16);border:1px solid #e8e4ec;background:#fff}
 .feat .row.ex{grid-template-columns:1fr}
 .feat .row.ex .tx{padding-bottom:clamp(20px,2.6vw,40px)}
 .feat .row.ex .ph{border-left:0;border-top:1px solid #111;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.6vw,40px);align-items:start;place-items:start stretch;padding:clamp(18px,2.8vw,44px) clamp(18px,4vw,60px)}
@@ -422,14 +426,9 @@ html.sdk .pbig.neg span{color:#ff8a8a}
 .mini>div{padding:clamp(24px,3.4vw,50px) clamp(18px,4vw,60px)}
 .mini>div+div{border-left:1px solid #111}
 .mini h3,.fcards h3{font-size:clamp(20px,2.3vw,32px)}
-.fcards{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #111}
+.fcards{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #111}
 .fcards>div{padding:clamp(24px,3.4vw,50px) clamp(18px,4vw,60px)}
-.fcards>div.fsim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(18px,2.4vw,34px);align-items:center}
-.fsim .sim-vid{border-radius:12px;overflow:hidden;border:1px solid #e8e4ec;box-shadow:0 10px 30px rgba(40,0,60,.1);aspect-ratio:4/3;background:#fff}
-.fsim .sim-vid video{display:block;width:100%;height:100%;object-fit:cover}
-@media (max-width:560px){.fcards>div.fsim{grid-template-columns:1fr}}
-.fcards>div:nth-child(even){border-left:1px solid #111}
-.fcards>div:nth-child(n+3){border-top:1px solid #111}
+.fcards>div+div{border-left:1px solid #111}
 .fcards .ph{min-height:0;aspect-ratio:2/1;padding:0;margin-bottom:clamp(18px,2.2vw,30px);border:1px solid #e8e4ec;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(40,0,60,.1)}
 .fcards .ph img{width:100%;height:100%;object-fit:contain;border:0;border-radius:0;box-shadow:none}
 .lab .lab-vid{width:clamp(230px,24vw,330px);margin:clamp(26px,3vw,40px) auto clamp(40px,5vw,72px);border-radius:28px;overflow:hidden;background:#12061c;box-shadow:0 24px 60px rgba(86,0,122,.22),0 0 0 6px #fff;aspect-ratio:9/16}
@@ -554,7 +553,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
 .cform .end{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:6px}
 .cform .end .btn{font-size:19px;padding:15px 56px}
 
-/* 문의 방법 3가지: 전화(AI 유선상담) · 홈페이지 가맹문의 · 보가LAB AI 채팅상담 */
+/* 문의 방법 3가지: 24시간 AI 전화상담 · 24시간 AI 채팅상담 · 홈페이지 문의 */
 .cways{position:relative;margin:clamp(40px,5vw,70px) auto 0;max-width:980px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .cway{background:#fff;border:1px solid #e6dcef;border-radius:20px;padding:24px 22px 22px;box-shadow:0 18px 44px rgba(20,0,30,.22);display:flex;flex-direction:column;align-items:flex-start;text-align:left}
 /* 보라색 LED처럼 깜빡이는 테두리 (2026-12-17 사장님 '더 눈에 잘 띄도록') */
@@ -610,8 +609,8 @@ html.sdk .pbig.neg span{color:#ff8a8a}
   .btabs span{display:none}
   .lab .side{display:none}
   .feat .row,.mini,.fcards{grid-template-columns:1fr}
-.feat .row.ex .ph{grid-template-columns:1fr}
-.fcards>div:nth-child(even){border-left:0}.fcards>div+div{border-top:1px solid #111}
+.feat .ph.duo{grid-template-columns:1fr}.feat .ph.duo figure:nth-child(2){margin-top:0}
+.fcards>div+div{border-left:0}.fcards>div+div{border-top:1px solid #111}
 .fcards .ph{border:1px solid #e8e4ec}
   .feat .ph,.feat .row.flip .ph{order:0;border:0;border-top:1px solid #111}
   .mini>div+div{border-left:0;border-top:1px solid #111}
@@ -947,7 +946,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
       <video id="lab-video" src="../media/bogalab-promo.mp4" poster="../images/bogalab-promo-poster.jpg" data-wide-src="../media/bogalab-promo-web.mp4" data-wide-poster="../images/bogalab-promo-web-poster.jpg" muted loop playsinline preload="metadata" aria-label="보가LAB 소개 영상"></video>
     </div>
     <div class="feat">
-      <div class="row ex rv">
+      <div class="row rv">
         <div class="tx">
           <span class="no">01</span>
           <h3>리뷰 답글<br />자동 등록 시스템</h3>
@@ -968,8 +967,16 @@ html.sdk .pbig.neg span{color:#ff8a8a}
         </div>
         <div class="ph"><img src="../images/bogalab-analytics.jpg" alt="보가LAB 운영 분석 화면" loading="lazy" /></div>
       </div>
+      <div class="row sim rv">
+        <div class="tx">
+          <span class="no">03</span>
+          <h3>주방 동선<br />시뮬레이션</h3>
+          <h4>오픈 전에 주방을 미리 돌려 봅니다.</h4>
+          <p>실측대로 주방을 그리고, 기물 배치와 피크 시간 동선을 시뮬레이션해 문제를 먼저 찾습니다.</p>
+        </div>
+        <div class="ph"><video src="../media/kitchen-sim.mp4?v=3" poster="../images/kitchen-sim-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="주방 동선 시뮬레이션 영상 (30배속)"></video></div>
+      </div>
       <div class="fcards rv">
-<div class="fsim"><div class="ftx"><span class="no">03</span><h3>주방 동선 시뮬레이션</h3><p>오픈 전에 실측대로 주방을 그리고, 기물 배치와 피크 시간 동선을 미리 돌려 봅니다.</p></div><div class="sim-vid"><video src="../media/kitchen-sim.mp4?v=2" poster="../images/kitchen-sim-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="주방 동선 시뮬레이션 영상 (30배속)"></video></div></div>
 <div><span class="no">04</span><h3>실시간 손익 분석</h3><p>매출에서 배달앱 비용 · 식자재 · 인건비를 빼고 남는 돈을 손익계산표로 바로 확인합니다.</p></div>
 <div><span class="no">05</span><h3>재고관리 (메뉴 가동률)</h3><p>발주량과 판매량을 맞춰 재료별 가동률과 남은 일수를 보여 주고, 발주할 때를 알려 드립니다.</p></div>
 <div><span class="no">06</span><h3>광고 효율 분석</h3><p>광고비 대비 노출 · 클릭 · 주문을 한눈에 보고, 효과를 숫자로 확인합니다.</p></div>
@@ -1061,7 +1068,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
     </div>
     <div class="cways rv" id="cways" aria-label="문의 방법">
       <div class="cway">
-        <span class="tg">AI 유선상담 · 24시간</span>
+        <span class="tg">24시간 AI 전화상담</span>
         <h4>가맹문의 전화</h4>
         <a class="num" href="tel:07079176177">070-7917-6177</a>
         <p>AI 상담원이 24시간 전화를 받습니다.</p>
@@ -1069,18 +1076,18 @@ html.sdk .pbig.neg span{color:#ff8a8a}
         <a class="go" href="tel:07079176177">전화 걸기</a>
       </div>
       <div class="cway">
-        <span class="tg">홈페이지</span>
-        <h4>홈페이지 가맹문의</h4>
-        <p>아래 양식에 남겨주시면 확인 후 연락드립니다.</p>
-        <i class="sp"></i>
-        <a class="go" href="#cform">문의 남기기</a>
-      </div>
-      <div class="cway">
-        <span class="tg">AI 채팅상담 · 24시간</span>
+        <span class="tg">24시간 AI 채팅상담</span>
         <h4>보가LAB AI 채팅상담</h4>
         <p>AI 상담원이 24시간 채팅으로 답해 드립니다.</p>
         <i class="sp"></i>
         <a class="go off" data-chat="채팅 상담하기" aria-disabled="true">오픈 준비 중</a>
+      </div>
+      <div class="cway">
+        <span class="tg">홈페이지 문의</span>
+        <h4>홈페이지 가맹문의</h4>
+        <p>아래 양식에 남겨주시면 확인 후 연락드립니다.</p>
+        <i class="sp"></i>
+        <a class="go" href="#cform">문의 남기기</a>
       </div>
     </div>
     <form class="cform rv" id="cform" novalidate>
@@ -1110,9 +1117,9 @@ html.sdk .pbig.neg span{color:#ff8a8a}
       <div><img src="../images/logo-white.png" alt="보통의가치" /><p class="tag">지극히 평범한 사람들이 만들어 내는 비범의 가치</p></div>
       <div class="fc">
         <b>가맹문의</b>
-        <span><a class="n" href="tel:07079176177">070-7917-6177</a><small>AI 유선상담 · 24시간</small></span>
-        <a href="#contact">홈페이지 가맹문의</a>
-        <a data-chat-link>보가LAB AI 채팅상담 · 24시간</a>
+        <span><a class="n" href="tel:07079176177">070-7917-6177</a><small>24시간 AI 전화상담</small></span>
+        <a data-chat-link>24시간 AI 채팅상담</a>
+        <a href="#contact">홈페이지 문의</a>
       </div>
     </div>
     <div class="copy"><span>보통의가치<i class="fsep"> · </i><br class="mbr" />혜자국밥 · 완승해장국 · <span data-side="name">육연회담</span> · 주먹아구찜 · 고명희냉면</span><span>© 2026 보통의가치. All rights reserved.</span></div>
