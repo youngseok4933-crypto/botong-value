@@ -1320,8 +1320,8 @@ const PROFIT_MODES = {
   const slider = (k, o, big) => o.lock ? `<div class="psl lock"><label><span>${o.l}<small>고정</small></span><output data-o="${k}"></output></label><div class="lockbar"></div></div>` : `<div class="${big ? 'pmain' : 'psl'}"><label for="pi-${k}"><span>${o.l}</span><output data-o="${k}"></output></label><input class="rg${big ? ' big' : ''}" type="range" id="pi-${k}" data-k="${k}" min="${o.min}" max="${o.max}" step="${o.step || 1}" value="${vals[k]}">${big ? `<div class="prange"><span>${o.minL}</span><span>${o.maxL}</span></div>` : ''}</div>`;
   const build = () => {
     const M = PROFIT_MODES[mode]; vals = { S: M.S.v, rent: M.rent.v, etc: M.etc, roy: 0 }; M.subs.forEach(s => vals[s.k] = s.v);
-    /* 순서: 식재료 · 인건비 / 배달수수료 · 임대료 / 기타(고정) · 로열티(고정) */
-    box.innerHTML = slider('S', M.S, true) + `<p class="psubs-h">세부 비율<small>매출 대비 · 막대를 움직여 조정</small></p><div class="psubs">${M.subs.map(s => slider(s.k, s)).join('')}${slider('rent', M.rent)}${slider('etc', { l: '기타', lock: 1 })}${slider('roy', { l: '로열티 (월)', lock: 1 })}</div>
+    /* 순서: 식재료 · 인건비 / 배달수수료 · 임대료 / 기타 · 로열티(고정) */
+    box.innerHTML = slider('S', M.S, true) + `<p class="psubs-h">세부 비율<small>매출 대비 · 막대를 움직여 조정</small></p><div class="psubs">${M.subs.map(s => slider(s.k, s)).join('')}${slider('rent', M.rent)}${slider('etc', { l: '기타', min: 0, max: 10, step: .5 })}${slider('roy', { l: '로열티 (월)', lock: 1 })}</div>
       <div class="proy"><div><b>로열티 정액 월 20만원</b><small>월 매출 3천만원 이상 시 지급 · 가맹비 면제</small></div><span class="st" id="p-roy">미적용</span></div>
       <button class="preset" type="button" id="p-reset">기본값으로 되돌리기</button>`;
     $('#p-pl').textContent = M.pl; $('#p-ml').textContent = M.ml; $('#p-tl').textContent = M.tl; $('#p-invl').textContent = M.invL; $('#p-inv').textContent = M.inv;
