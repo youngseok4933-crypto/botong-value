@@ -471,6 +471,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
 .biz h4{font-family:var(--ff-h);font-weight:800;font-size:clamp(21px,2.3vw,31px);letter-spacing:-.05em}
 .biz p{margin-top:8px;font-size:14.5px;line-height:1.7;opacity:.9}
 .stores{--stp:clamp(22px,3vw,44px);margin-top:clamp(50px,6vw,90px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,2.6vw,40px);align-items:start;scroll-margin-top:calc(var(--hd) + 16px)}
+.stores[hidden]{display:none!important}
 .stores h3{font-family:var(--ff-h);font-weight:800;font-size:clamp(36px,3.9vw,56px);letter-spacing:-.05em;line-height:1.2;padding-top:calc(var(--stp) + 2px);white-space:nowrap}
 .stores h3 small{display:block;font-size:13px;line-height:1;letter-spacing:.2em;color:var(--p);margin-bottom:8px}
 .st-box{border:2px solid #111;border-radius:24px;padding:var(--stp);display:grid;grid-template-columns:minmax(220px,.62fr) minmax(0,1fr);gap:clamp(18px,2.6vw,40px);align-items:start}
@@ -714,7 +715,6 @@ html.sdk .pbig.neg span{color:#ff8a8a}
       <a href="#structure">매출&amp;수익</a>
       <a href="#bogalab">보가LAB</a>
       <a href="#about">회사소개</a>
-      <a href="#stores">매장찾기</a>
       <a href="#cost">창업비용</a>
     </nav>
     <a href="#contact" class="cta">창업문의</a>
@@ -722,7 +722,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
   </div>
 </header>
 <div class="drawer" id="drawer">
-  <a href="#support">창업혜택</a><a href="#brand">브랜드</a><a href="#structure">매출&amp;수익</a><a href="#bogalab">보가LAB</a><a href="#about">회사소개</a><a href="#stores">매장찾기</a><a href="#cost">창업비용</a>
+  <a href="#support">창업혜택</a><a href="#brand">브랜드</a><a href="#structure">매출&amp;수익</a><a href="#bogalab">보가LAB</a><a href="#about">회사소개</a><a href="#cost">창업비용</a>
   <a href="#contact" class="go">창업문의</a>
 </div>
 
@@ -1009,7 +1009,7 @@ html.sdk .pbig.neg span{color:#ff8a8a}
       </ul>
     </div>
 
-    <div class="stores rv" id="stores">
+    <div class="stores rv" id="stores" hidden>
       <h3><small>STORE</small>매장 찾기</h3>
       <div class="st-box">
       <div class="st-l">
@@ -1329,13 +1329,11 @@ const SIDE_BRANDS = {
 
   /* 매장 찾기 */
   const stList = $('#st-list');
-  if (stList) {
+  if (stList && !$('#stores').hidden) {
     const SB = { hyeja: ['혜자국밥', 'logo-c-hyeja.jpg'], wanseung: ['완승해장국', 'logo-c-wanseung-v2.jpg'], yuktang: [SD.name, SD.circle], jumeok: ['주먹아구찜', 'logo-c-jumeok.jpg'], gomyeong: ['고명희냉면', 'logo-c-gomyeong.jpg'] };
     /* 매장을 추가할 때: n 이름, r 지역 버튼 이름, a 주소, g [위도, 경도], b 운영 브랜드, m 카카오 지도 퍼가기 [timestamp, key] */
     const STORES = [
-      { n: '강동본점', r: '서울', a: '서울 강동구 성안로27길 22', g: [37.53955, 127.13498], b: ['hyeja', 'wanseung', 'gomyeong', 'yuktang'], m: ['1797233945736', '6p6id2acujx'] },
-      { n: '광주신안점', r: '광주', a: '광주광역시 북구 태봉로 72', g: [35.16291, 126.90656], b: ['hyeja'], m: ['1797233976947', '6p6j47u54q5'] },
-      { n: '중랑중화점', r: '서울', a: '서울 중랑구 중화동 291-10', g: [37.59885, 127.08258], b: ['gomyeong', 'hyeja'], m: ['1797233987963', '6zq3j6949zn'] },
+      /* 2026-12-17 매장찾기 숨김: 어느 지점에 열었는지 공개하지 않기로 함. 다시 켤 때는 이전 커밋의 매장 목록을 되살리고 #stores의 hidden과 메뉴 링크를 복구 */
     ];
     const mapBox = $('#st-map'), brands = $('#st-brands'), made = {};
     const stQ = $('#st-q'), stReg = $('#st-reg'), stNear = $('#st-near'), stDots = $('#st-dots');
