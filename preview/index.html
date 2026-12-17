@@ -643,8 +643,15 @@ html.sdk .pbig.neg span{color:#ff8a8a}
   .orb span{font-size:16px}.orb b{font-size:21px}
   .support .dishA{left:-70px;top:-30px;width:150px;opacity:.55}.support .dishB{right:-60px;top:auto;bottom:-40px;width:140px;opacity:.55}
   .bene .no{font-size:22px}
-  .plus3{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 28px;max-width:230px}
-  .plus3 .b{width:88px}
+  .plus3{display:block;position:relative;width:274px;height:264px;max-width:none;margin-inline:auto}
+  .plus3::before{content:"";position:absolute;left:50%;top:141px;width:196px;height:196px;margin:-98px 0 0 -98px;border:2px dashed rgba(255,255,255,.35);border-radius:50%}
+  .plus3::after{content:"+";position:absolute;left:50%;top:141px;translate:-50% -54%;font-family:var(--ff-h);font-weight:300;font-size:44px;line-height:1;color:#fff;opacity:.85}
+  .plus3 .b{position:absolute;width:86px;left:calc(50% - 43px + var(--x));top:calc(98px + var(--y))}
+  .plus3 .b:nth-of-type(1){--x:0px;--y:-98px}
+  .plus3 .b:nth-of-type(2){--x:93.2px;--y:-30.3px}
+  .plus3 .b:nth-of-type(3){--x:57.6px;--y:79.3px}
+  .plus3 .b:nth-of-type(4){--x:-57.6px;--y:79.3px}
+  .plus3 .b:nth-of-type(5){--x:-93.2px;--y:-30.3px}
   .plus3 .x{display:none}
   .onebox .lab{padding:9px 16px;border-radius:14px;font-size:19px;gap:9px}
   .onebox .lab img{height:20px}
