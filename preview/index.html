@@ -28,6 +28,7 @@
 </script>
 <meta name="robots" content="noindex" />
 <title>보통의가치 | 지극히 평범한 사람들이 만들어 내는 비범의 가치</title>
+<script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('hi');</script>
 <meta name="description" content="보통의가치는 혜자국밥, 고명희냉면, 육연회담을 만드는 한식 프랜차이즈 기업입니다. 하나의 주방에서 여러 브랜드 매출을 만드는 구조를 설계합니다." />
 <meta property="og:title" content="보통의가치" />
 <meta property="og:description" content="지극히 평범한 사람들이 만들어 내는 비범의 가치" />
@@ -132,6 +133,15 @@ html.sdk .pbig.neg span{color:#ff8a8a}
 .hero h1 .hl::after{content:'';position:absolute;inset:0;box-shadow:0 10px 40px rgba(122,31,176,.55);opacity:0;pointer-events:none}
 .hero.go h1 .hl::after{animation:glowin .3s ease .9s forwards}
 .hero h1 .t{position:relative;z-index:1;color:#fff;text-shadow:0 0 2px rgba(255,255,255,.8),0 0 6px rgba(255,225,255,.55),0 0 12px rgba(214,140,255,.35)}
+/* 히어로 첫 등장(2026-12-22 사장님 영상): 작은 사람 아이콘 줄 + '지극히 평범한 사람들이' → 아이콘이 모여 '보통의가치' 글자 → 로고·'만들어내는 비범의 가치' */
+.hero .crowd{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+.hi .hero h1{opacity:0}
+.hi .hero.go h1{opacity:1;transition:opacity .45s ease}
+.hi .hero .sub{opacity:1;transform:none;transition:none}
+.hi .hero .sub .l1,.hi .hero .sub .l2{display:inline-block;opacity:0;transform:translateY(10px)}
+.hi .hero.on .sub .l1{opacity:1;transform:none;transition:opacity .7s .2s,transform .7s .2s}
+.hi .hero.go .sub .l1{opacity:1;transform:none}
+.hi .hero.go .sub .l2{opacity:1;transform:none;transition:opacity .8s .55s,transform .8s .55s}
 @keyframes swipe{to{background-size:100% 100%}}
 @keyframes glowin{to{opacity:1}}
 .hero .sub{margin-top:clamp(16px,2.6vh,26px);font-family:var(--ff-h);font-weight:500;font-size:clamp(19px,3.1vw,44px);letter-spacing:-.04em;line-height:1.3;opacity:0;transform:translateY(12px);transition:opacity .8s .5s,transform .8s .5s}
@@ -752,9 +762,10 @@ html.sdk .pbig.neg span{color:#ff8a8a}
 <!-- ================= 히어로 ================= -->
 <section class="hero" id="main">
   <div class="bg" role="img" aria-label="냉면, 국밥, 육회가 놓인 테이블"></div>
+  <canvas class="crowd" aria-hidden="true"></canvas>
   <div class="c">
     <h1><span class="hl"><span class="t">보통의가치</span></span></h1>
-    <p class="sub">지극히 <b>평범한 사람들</b>이<br />만들어내는 <b>비범의 가치</b></p>
+    <p class="sub"><span class="l1">지극히 <b>평범한 사람들</b>이</span><br /><span class="l2">만들어내는 <b>비범의 가치</b></span></p>
     <ul class="orbs">
       <li class="orb"><span>하나의 주방</span><b>여러 브랜드</b></li>
       <li class="orb"><span>설계 원가율</span><b>28%~32%</b></li>
@@ -1379,8 +1390,59 @@ const SIDE_BRANDS = {
   $('#burger').addEventListener('click', () => { drawer.classList.toggle('open'); onScroll(); });
   $$('#drawer a').forEach(a => a.addEventListener('click', () => { drawer.classList.remove('open'); onScroll(); }));
 
-  /* 히어로 등장 */
-  requestAnimationFrame(() => setTimeout(() => $('.hero').classList.add('go'), 80));
+  /* 히어로 등장: 사람 아이콘이 모여 '보통의가치'가 되는 첫 장면(2026-12-22 사장님 영상). 움직임 줄이기 설정이면 예전처럼 바로 */
+  (function heroIntro(){
+    const hero = $('.hero'), go = () => hero.classList.add('go');
+    const tx = hero && hero.querySelector('h1 .t'), cv = hero && hero.querySelector('.crowd');
+    if (!hero || !tx || !cv || !cv.getContext || matchMedia('(prefers-reduced-motion: reduce)').matches) { if (cv) cv.style.display = 'none'; requestAnimationFrame(() => setTimeout(go, 80)); return; }
+    hero.classList.add('intro');
+    const ctx = cv.getContext('2d'), ease = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+    let P = [], W = 0, H = 0, sz = 7, t0 = 0, went = false;
+    function build(){
+      const hr = hero.getBoundingClientRect(), r = tx.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+      W = hr.width; H = Math.min(hr.height, innerHeight * 1.1);
+      cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const ox = r.left - hr.left, oy = r.top - hr.top, ow = Math.ceil(r.width), oh = Math.ceil(r.height), cs = getComputedStyle(tx), fs = parseFloat(cs.fontSize) || 80;
+      const oc = document.createElement('canvas'); oc.width = ow; oc.height = oh; const o = oc.getContext('2d');
+      o.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; try { o.letterSpacing = cs.letterSpacing; } catch (e) {}
+      o.fillStyle = '#fff'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillText(tx.textContent.trim(), ow/2, oh/2 + fs*.04);
+      const g = Math.max(3, Math.round(fs/26)), img = o.getImageData(0, 0, ow, oh).data, pts = [];
+      for (let y = 0; y < oh; y += g) for (let x = 0; x < ow; x += g) if (img[(y*ow + x)*4 + 3] > 140) pts.push([ox + x, oy + y]);
+      const s = W < 640 ? 10 : 14, rows = 6; sz = W < 640 ? 6 : 8;
+      let cols = Math.max(8, Math.floor(W * .8 / s)), n = rows * cols;
+      if (pts.length && pts.length < n) { cols = Math.ceil(pts.length / rows); n = cols * rows; }
+      pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      const pick = i => pts.length ? pts[Math.min(pts.length - 1, Math.floor(i * pts.length / n))] : [W/2, oy + oh/2];
+      const gw = (cols - 1) * s, gx = W/2 - gw/2, gy = oy + oh/2 - (rows - 1) * s / 2;
+      P = [];
+      for (let i = 0; i < n; i++) {
+        const c = i % cols, rr = Math.floor(i / cols), x0 = gx + c*s + (rr % 2 ? s/2 : 0), y0 = gy + rr*s, q = pick(c * rows + rr), x1 = q[0], y1 = q[1];
+        const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy) || 1, bend = (Math.random() * .6 + .4) * Math.min(260, len * .9) * (c % 2 ? 1 : -1);
+        P.push({x0, y0, x1, y1, cx: (x0 + x1)/2 - dy/len*bend, cy: (y0 + y1)/2 + dx/len*bend - 40, d: c/cols * .45 + Math.random() * .15, ph: Math.random() * 6.28, edge: 1 - Math.min(1, Math.abs(x0 - W/2) / (gw/2 + s)) * .75});
+      }
+    }
+    function man(x, y, a, k){
+      ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(x, y - k*.32, k*.27, 0, 6.2832); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x, y + k*.42, k*.42, k*.36, 0, Math.PI, 0); ctx.fill();
+    }
+    const HOLD = 1150, MOVE = 1050, SPREAD = 520, FADE = 520, GO = HOLD + MOVE + SPREAD - 150;
+    function frame(now){
+      if (!t0) t0 = now; const t = now - t0;
+      ctx.clearRect(0, 0, W, H);
+      const fadeIn = Math.min(1, t / 450), out = t > GO ? Math.max(0, 1 - (t - GO) / FADE) : 1;
+      for (const p of P) {
+        const st = HOLD + p.d * SPREAD, u = Math.min(1, Math.max(0, (t - st) / MOVE)), e = ease(u), m = 1 - e;
+        const x = m*m*p.x0 + 2*m*e*p.cx + e*e*p.x1, y = m*m*p.y0 + 2*m*e*p.cy + e*e*p.y1;
+        const tw = .78 + .22 * Math.sin(t / 260 + p.ph), a = fadeIn * out * (u > 0 ? (p.edge + (1 - p.edge) * e) : p.edge * tw);
+        ctx.fillStyle = u >= 1 ? '#fff' : 'rgb(222,204,242)'; man(x, y, a, sz * (1 - .25 * e));
+      }
+      ctx.globalAlpha = 1;
+      if (!went && t >= GO) { went = true; go(); }
+      if (t < GO + FADE + 60) requestAnimationFrame(frame); else { ctx.clearRect(0, 0, W, H); cv.style.display = 'none'; }
+    }
+    const start = () => { try { build(); } catch (e) { P = []; } if (!P.length) { cv.style.display = 'none'; go(); return; } hero.classList.add('on'); requestAnimationFrame(frame); };
+    Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1200))]).then(() => requestAnimationFrame(start));
+  })();
 
   /* 흐르는 글자 */
   $$('[data-mq]').forEach(tr => {
